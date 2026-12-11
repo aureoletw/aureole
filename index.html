@@ -1,343 +1,675 @@
-<!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURÉOLE | Wearable Art & Headwear</title>
-    <!-- Google Fonts: Montserrat & Noto Sans TC -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Montserrat"', '"Noto Sans TC"', 'sans-serif'],
-                    },
-                    colors: {
-                        galleryWhite: '#FFFFFF',
-                        galleryGray: '#F5F5F5',
-                        galleryBorder: '#E5E5E5',
-                        galleryBlack: '#0A0A0A',
-                        galleryMuted: '#666666',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FFFFFF;
-            color: #0A0A0A;
-            -webkit-font-smoothing: antialiased;
-        }
-        [x-cloak] { display: none !important; }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>AURÉOLE | Wearable Art &amp; Headwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#111111; --muted:#8a8a8a; --body:#4c4c4c;
+  --line:#e6e6e6; --hair:#111111; --panel:#f8f8f7; --black:#0d0d0d;
+  --bottom-padding:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost","Noto Sans TC",system-ui,sans-serif;font-weight:300;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--ink)}
+.wrap{max-width:1230px;margin:0 auto;padding:0 24px}
+.kicker{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.btn{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:16px 34px;font-weight:400;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:0}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+.btn:hover{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+
+/* top bar — as reference */
+.topbar{background:#0d0d0d;color:#fff;text-align:center;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;padding:11px 14px;line-height:1.8;font-weight:400}
+
+/* masthead — centered wordmark, as reference */
+.masthead{text-align:center;padding:44px 24px 30px}
+.wordmark{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(2rem,5vw,2.7rem);letter-spacing:.14em;margin:0;line-height:1}
+.mast-tag{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:16px 0 0;line-height:2}
+
+/* nav — thin rules, as reference */
+.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:8px;padding:0}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400;padding:17px 14px}
+.nav-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.lang-toggle{display:flex;align-items:center;margin-left:auto;flex:none}
+.lang-toggle button{border:none;background:transparent;color:var(--muted);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:400;padding:17px 7px;min-height:48px}
+.lang-toggle button.active{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:5px}
+.lang-toggle .sep{color:var(--line);font-size:.8rem}
+.bag-btn{border:none;background:transparent;padding:14px 4px;font-weight:400;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;min-height:48px;display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
+.bag-count{background:var(--ink);color:#fff;font-size:.7rem;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;letter-spacing:0}
+
+/* hero — two columns, text + one black panel */
+.hero{border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;gap:48px;padding:84px 0 96px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:72px}}
+.hero h1{font-weight:300;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.06em;line-height:1.45;margin:22px 0 0;text-transform:uppercase}
+.hero-zh{color:var(--body);line-height:2.1;font-size:.97rem;margin:26px 0 0;max-width:34em}
+.hero-zh b{font-weight:500;color:var(--ink)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.hero-panel{background:var(--black);aspect-ratio:4/4.6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center;padding:32px}
+.hero-panel .hp-ed{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:#cfcfcf}
+.hero-panel .hp-zh{font-size:.82rem;letter-spacing:.3em;color:#8f8f8f;line-height:2.2}
+@media(max-width:899px){.hero-panel{aspect-ratio:4/2.6}}
+
+/* collection — as reference */
+section{padding:88px 0}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:26px}
+.sec-top h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:300;letter-spacing:.18em;text-transform:uppercase;margin:10px 0 0}
+.sec-top .showing{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;gap:56px 30px;margin-top:56px}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column}
+.card-art{background:var(--black);aspect-ratio:3/3.4;display:flex;align-items:center;justify-content:center}
+.card-art span{font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:#9a9a9a}
+.card-meta{padding-top:20px;display:flex;flex-direction:column;flex:1}
+.meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.meta-cat{font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.meta-price{font-size:.95rem;font-weight:400;white-space:nowrap}
+.meta-price small{display:block;text-align:right;font-size:.62rem;letter-spacing:.18em;color:var(--muted);margin-top:3px}
+.card-meta h3{font-size:.98rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;margin:10px 0 0;line-height:1.6}
+.card-meta .desc{color:var(--muted);font-size:.86rem;line-height:1.9;margin:8px 0 0;flex:1}
+.add-btn{margin-top:18px;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:13px 18px;font-weight:400;font-size:.72rem;letter-spacing:.24em;min-height:48px;text-transform:uppercase;border-radius:0;width:100%}
+.add-btn:hover,.add-btn.added{background:var(--ink);color:#fff}
+.shop-note{color:var(--muted);font-size:.82rem;line-height:1.9;margin:52px 0 0}
+
+/* philosophy — light grey, centered, as reference */
+.philo{background:var(--panel);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.philo h2{font-weight:300;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:.04em;margin:18px auto 0;max-width:22em;line-height:1.6}
+.philo .rule-sm{width:40px;height:1px;background:var(--ink);margin:36px auto}
+.philo-pair{max-width:44em;margin:0 auto 30px}
+.philo-pair p{margin:0;line-height:2;color:var(--body);font-size:.98rem}
+
+/* guide / contact */
+.guide-grid{display:grid;gap:48px}
+@media(min-width:860px){.guide-grid{grid-template-columns:1fr 1fr;gap:0}.panel:first-child{padding-right:52px}.panel:last-child{padding-left:52px;border-left:1px solid var(--line)}}
+.panel h3{margin:0 0 18px;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+.size-row{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:.9rem;align-items:baseline;color:var(--body)}
+.size-row:first-of-type{border-top:1px solid var(--hair)}
+.size-row b{font-size:1.05rem;font-weight:500;color:var(--ink)}
+.size-row span{color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{line-height:1.9;font-size:.9rem;color:var(--body);padding:13px 0;border-bottom:1px solid var(--line)}
+.steps li:first-child{border-top:1px solid var(--hair)}
+.steps li b{color:var(--ink);font-weight:500}
+.panel p.note{color:var(--muted);font-size:.86rem;line-height:1.9;margin:16px 0 0}
+
+/* footer — as reference */
+footer{padding:56px 0 34px}
+.foot-main{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot-brand{font-size:1.05rem;letter-spacing:.34em;font-weight:400;margin:0}
+.foot-tag{color:var(--muted);font-size:.82rem;margin:10px 0 0;letter-spacing:.04em}
+.foot-links{display:flex;gap:30px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400;padding:6px 0}
+.foot-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.foot-base{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:44px;padding-top:22px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.fineprint{margin-top:18px;font-size:.78rem;color:var(--muted);line-height:1.9;letter-spacing:.02em;text-transform:none}
+
+/* drawer / modal */
+.scrim{position:fixed;inset:0;background:rgba(10,10,10,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);z-index:90;background:#fff;border-left:1px solid var(--hair);transform:translateX(105%);transition:transform .32s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h3{margin:0;font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+.icon-btn{width:44px;height:44px;border:1px solid var(--line);background:transparent;border-radius:0;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+.icon-btn:hover{background:var(--ink);color:#fff}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 24px}
+.empty-cart{text-align:center;color:var(--muted);padding:52px 10px;line-height:2;font-size:.92rem}
+.empty-cart .en{display:block;font-size:1rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.cart-item{display:flex;gap:15px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ci-art{width:74px;height:74px;flex:none;background:var(--black);display:flex;align-items:center;justify-content:center;color:#9a9a9a;font-size:.52rem;letter-spacing:.24em}
+.ci-main{flex:1;min-width:0}
+.ci-main h4{margin:0 0 4px;font-size:.9rem;font-weight:500;letter-spacing:.06em}
+.ci-main .ci-price{color:var(--muted);font-size:.82rem}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);padding:2px;margin-top:10px}
+.qty button{width:36px;height:36px;border:none;background:none;font-size:1.05rem;color:var(--ink)}
+.qty output{min-width:26px;text-align:center;font-weight:400}
+.ci-right{text-align:right;display:flex;flex-direction:column;align-items:end;gap:8px}
+.ci-total{font-weight:400;font-size:.98rem}
+.remove-btn{border:none;background:none;color:var(--muted);font-size:.8rem;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:4px 2px}
+.drawer-foot{border-top:1px solid var(--hair);padding:20px 24px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sum-row{display:flex;justify-content:space-between;font-size:.92rem;padding:5px 0;color:var(--body);gap:14px}
+.sum-row.grand{font-size:1.02rem;font-weight:500;color:var(--ink);padding-top:12px}
+.free-ship{font-size:.82rem;color:var(--ink);padding:4px 0;letter-spacing:.04em}
+.full{width:100%}
+.modal{position:fixed;inset:0;z-index:95;display:none;align-items:flex-start;justify-content:center;padding:18px 12px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;background:rgba(10,10,10,.55)}
+.modal.open{display:flex}
+.sheet{background:#fff;max-width:620px;width:100%;border:1px solid var(--hair);margin:auto 0}
+.sheet-head{padding:26px 28px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sheet-head h3{margin:0;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.sheet-body{padding:20px 28px 30px}
+.step-dots{display:flex;gap:6px;margin:14px 0 4px}
+.step-dots i{height:2px;flex:1;background:var(--line)}
+.step-dots i.on{background:var(--ink)}
+fieldset{border:none;margin:0 0 20px;padding:0}
+legend{font-weight:500;margin-bottom:14px;font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;padding:0}
+.f-grid{display:grid;gap:14px}
+@media(min-width:560px){.f-grid.two{grid-template-columns:1fr 1fr}}
+label.fl{display:grid;gap:7px;font-size:.85rem}
+label.fl input{border:1px solid var(--line);border-radius:0;padding:12px 14px;font:inherit;font-weight:300;background:#fff;color:var(--ink);width:100%}
+label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
+.err{color:#b02340;font-size:.8rem;display:none}
+.invalid input{border-color:#b02340}.invalid .err{display:block}
+.demo-note{background:var(--panel);padding:16px 18px;font-size:.9rem;line-height:1.85;margin-bottom:22px}
+.demo-note .dn-label{display:block;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;margin-bottom:6px}
+.test-card{background:var(--panel);padding:11px 14px;font-size:.88rem;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.copy-btn{border:1px solid var(--hair);background:transparent;padding:7px 14px;font-weight:400;font-size:.72rem;letter-spacing:.14em;min-height:38px;text-transform:uppercase;border-radius:0}
+.copy-btn:hover{background:var(--ink);color:#fff}
+.order-mini{border:1px solid var(--line);padding:16px 18px;margin-bottom:22px}
+.sheet-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.sheet-actions .btn{flex:1;min-width:150px}
+.success{text-align:center;padding:14px 0 4px}
+.success h3{font-size:1.1rem;letter-spacing:.16em;text-transform:uppercase}
+.success p{color:var(--body);line-height:1.9;margin:0 0 12px;font-size:.94rem}
+.order-no{display:inline-block;border:1px solid var(--hair);font-weight:400;padding:10px 24px;letter-spacing:.14em;margin:8px 0 18px;font-size:.9rem}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(127,127,127,.35);border-top-color:currentColor;animation:spin .7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:#fff;z-index:120;padding:14px 26px;letter-spacing:.06em;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body x-data="storeApp()" class="font-sans selection:bg-black selection:text-white">
+<body>
 
-    <!-- 頂部公告欄 -->
-    <div class="bg-[#0A0A0A] text-white text-[11px] tracking-[0.2em] uppercase text-center py-2.5 px-4">
-        Complimentary Shipping on Orders Over NT$ 3,000 · Worldwide Delivery Available
+<div class="topbar" data-i18n="topbar">Complimentary Shipping on Orders Over NT$ 3,000 · Worldwide Delivery Available</div>
+
+<div class="masthead">
+  <p class="wordmark">AURÉOLE</p>
+  <p class="mast-tag" data-i18n="mastTag">Wearable Art &amp; Headwear · Handcrafted Excellence · Taipei, Taiwan</p>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#shop" data-i18n="navCollection">Collection</a>
+      <a href="#philosophy" data-i18n="navPhilosophy">Philosophy</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="langEn" class="active">EN</button>
+      <span class="sep" aria-hidden="true">|</span>
+      <button type="button" id="langZh">中文</button>
     </div>
+    <button class="bag-btn" id="openCart" aria-haspopup="dialog"><span data-i18n="bag">Bag</span> <span class="bag-count" id="cartCount">0</span></button>
+  </div>
+</header>
 
-    <!-- 頁面上方品牌 Banner 區塊 -->
-    <section class="bg-white border-b border-[#E5E5E5] py-8 md:py-10 text-center">
-        <div class="max-w-4xl mx-auto px-6 flex flex-col items-center justify-center">
-            <a href="#" class="w-44 md:w-56 flex items-center justify-center overflow-hidden">
-                <img src="https://raw.githubusercontent.com/aureoletw/aureole/01e225b87da45b6b16c5b3cf49de4d9b3d8641b0/S__335478799.jpg" alt="AURÉOLE" class="w-full h-auto object-contain mix-blend-multiply">
-            </a>
-            <p class="-mt-3 md:-mt-4 text-[11px] tracking-[0.3em] uppercase text-[#666666]">
-                Wearable Art & Headwear · Handcrafted Excellence · Taipei, Taiwan
-            </p>
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker" data-i18n="heroKicker">Edition 01 — Taiwan Culture · Headwear &amp; Wearable Objects</span>
+        <h1 data-i18n-html="heroTitle">“Unexpected forms,<br>made wearable.”</h1>
+        <p class="hero-zh" data-i18n-html="heroText">Everyday silhouettes, reshaped into wearable contemporary art. Auréole crafts headwear with restrained lines and structural tailoring, framing the unique aura everyone is born with. Edition 01 draws its forms from Taiwanese culture — <b>custard apple, xiaolongbao, lantern</b>.</p>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="#shop" data-i18n="ctaExplore">Explore Collection</a>
+          <a class="btn" href="#philosophy" data-i18n="ctaPhilosophy">Philosophy</a>
         </div>
-    </section>
-
-    <!-- 導覽列 -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E5]">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <nav class="hidden md:flex space-x-8 text-xs tracking-[0.2em] uppercase">
-                <a href="#collection" class="hover:opacity-50 transition">Collection</a>
-                <a href="#about" class="hover:opacity-50 transition">Philosophy</a>
-                <a href="#contact" class="hover:opacity-50 transition">Contact</a>
-            </nav>
-            <div class="flex items-center space-x-6 ml-auto">
-                <button @click="cartOpen = true" class="text-xs tracking-[0.2em] uppercase flex items-center space-x-2 hover:opacity-50 transition">
-                    <span>Bag</span>
-                    <span class="bg-[#0A0A0A] text-white text-[10px] w-5 h-5 flex items-center justify-center font-medium" x-text="totalItems">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- 首頁主視覺 (Hero Section) -->
-    <section class="border-b border-[#E5E5E5]">
-        <div class="max-w-7xl mx-auto px-6 py-20 md:py-32 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-            <div class="md:col-span-7 space-y-8">
-                <p class="text-[11px] tracking-[0.3em] uppercase text-[#666666]">
-                    Edition 01 — Headwear & Wearable Objects
-                </p>
-                <h2 class="text-[15px] sm:text-xl md:text-[21px] lg:text-[26px] font-light tracking-[0.04em] leading-snug uppercase text-[#0A0A0A] whitespace-nowrap">
-                    “Unexpected forms, made wearable.”
-                </h2>
-                <p class="text-sm md:text-base font-light text-[#666666] leading-relaxed max-w-lg">
-                    將日常輪廓重塑為可穿戴的當代藝術。Auréole 以克制的線條與結構剪裁打造帽款與精品配件，襯托每個人與生俱來的獨特光暈。
-                </p>
-                <div class="pt-2 flex flex-wrap gap-4">
-                    <a href="#collection" class="bg-[#0A0A0A] text-white border border-[#0A0A0A] px-8 py-4 text-xs tracking-[0.25em] uppercase hover:bg-white hover:text-[#0A0A0A] transition duration-300">
-                        Explore Collection
-                    </a>
-                    <a href="#about" class="bg-white text-[#0A0A0A] border border-[#E5E5E5] px-8 py-4 text-xs tracking-[0.25em] uppercase hover:border-[#0A0A0A] transition duration-300">
-                        Philosophy
-                    </a>
-                </div>
-            </div>
-
-            <!-- 主視覺形象圖框 -->
-            <div class="md:col-span-5">
-                <div class="aspect-[3/4] bg-[#F5F5F5] border border-[#E5E5E5] overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=80" 
-                         alt="Auréole Wearable Art & Headwear" 
-                         class="w-full h-full object-cover grayscale contrast-105 hover:scale-105 transition duration-700">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 商品展示區 (Collection - 3 個款式三宮格，純黑預留畫面) -->
-    <section id="collection" class="py-24 border-b border-[#E5E5E5]">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#E5E5E5]">
-                <div>
-                    <p class="text-[11px] tracking-[0.3em] uppercase text-[#666666] mb-2">Curated Objects</p>
-                    <h2 class="text-2xl md:text-3xl font-normal tracking-[0.15em] uppercase">The Collection</h2>
-                </div>
-                <p class="text-xs tracking-[0.15em] uppercase text-[#666666] mt-4 md:mt-0">
-                    Showing <span x-text="products.length"></span> Editions
-                </p>
-            </div>
-
-            <!-- 3 個商品的網格排版 -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-14">
-                <template x-for="product in products" :key="product.id">
-                    <div class="group flex flex-col">
-                        <!-- 商品圖片框（未放照片時顯示純黑極簡預留畫面） -->
-                        <div class="aspect-[3/4] bg-[#0A0A0A] mb-5 overflow-hidden relative border border-[#0A0A0A] flex items-center justify-center">
-                            <template x-if="product.image">
-                                <img :src="product.image" :alt="product.name" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                            </template>
-                            <template x-if="!product.image">
-                                <span class="text-white/40 text-[10px] tracking-[0.35em] uppercase" x-text="'Edition 0' + product.id"></span>
-                            </template>
-                            <button @click="addToCart(product)" 
-                                    class="absolute bottom-0 inset-x-0 bg-white text-[#0A0A0A] border-t border-[#0A0A0A] py-3.5 text-[11px] tracking-[0.25em] uppercase opacity-0 group-hover:opacity-100 transition duration-300">
-                                + Add to Bag
-                            </button>
-                        </div>
-
-                        <!-- 商品資訊 -->
-                        <div class="flex justify-between items-start gap-2">
-                            <div>
-                                <p class="text-[10px] tracking-[0.2em] uppercase text-[#666666] mb-1" x-text="product.category"></p>
-                                <h3 class="text-sm font-medium tracking-[0.08em] uppercase text-[#0A0A0A]" x-text="product.name"></h3>
-                            </div>
-                            <span class="text-sm font-normal tracking-wider text-[#0A0A0A]" x-text="'NT$ ' + product.price.toLocaleString()"></span>
-                        </div>
-                        <p class="text-xs font-light text-[#666666] mt-2 line-clamp-2" x-text="product.description"></p>
-                    </div>
-                </template>
-            </div>
-        </div>
-    </section>
-
-    <!-- 品牌理念 (Brand Philosophy) -->
-    <section id="about" class="py-28 border-b border-[#E5E5E5] bg-[#FAFAFA]">
-        <div class="max-w-3xl mx-auto px-6 text-center space-y-10">
-            <div class="space-y-4">
-                <p class="text-[11px] tracking-[0.3em] uppercase text-[#666666]">Brand Philosophy</p>
-                <h2 class="text-base sm:text-xl md:text-2xl font-light tracking-[0.05em] leading-snug text-[#0A0A0A] whitespace-nowrap">
-                    “Unexpected forms, made wearable.”
-                </h2>
-            </div>
-
-            <div class="w-10 h-[1px] bg-[#0A0A0A] mx-auto"></div>
-
-            <div class="space-y-8 text-sm md:text-[15px] font-light leading-relaxed">
-                <div class="space-y-1.5">
-                    <p class="text-[#0A0A0A] tracking-wide">Auréole believes that beauty exists in everything.</p>
-                    <p class="text-[#666666]">Auréole 相信，萬物皆有其美。</p>
-                </div>
-
-                <div class="space-y-1.5">
-                    <p class="text-[#0A0A0A] tracking-wide">We look within the familiar to uncover overlooked beauty, transforming it into unexpected forms.</p>
-                    <p class="text-[#666666]">我們從習以為常的事物中尋找被忽略的美，將它轉化為意想不到的形。</p>
-                </div>
-
-                <div class="space-y-1.5">
-                    <p class="text-[#0A0A0A] tracking-wide">Each piece is designed to be worn—celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.</p>
-                    <p class="text-[#666666]">每一件作品都為配戴而設計——致敬每一個早已擁有光環、獨自發光，且無可取代的藝術品般的生命。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 頁尾 (Footer) -->
-    <footer id="contact" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-            <div>
-                <div class="text-lg font-medium tracking-[0.35em] uppercase mb-2">AURÉOLE</div>
-                <p class="text-xs text-[#666666] font-light tracking-wider">Wearable Art & Headwear · Handcrafted Excellence · Taipei, Taiwan</p>
-            </div>
-            <div class="flex space-x-8 text-xs tracking-[0.2em] uppercase text-[#666666]">
-                <a href="#" class="hover:text-[#0A0A0A] transition">Instagram</a>
-                <a href="mailto:contact@aureole.tw" class="hover:text-[#0A0A0A] transition">Email</a>
-                <a href="#" class="hover:text-[#0A0A0A] transition">Shipping & Returns</a>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-[#E5E5E5] text-[11px] tracking-[0.15em] text-[#666666] uppercase flex justify-between">
-            <span>© 2026 AURÉOLE. All Rights Reserved.</span>
-            <span>Taiwan & Worldwide</span>
-        </div>
-    </footer>
-
-    <!-- 側邊滑出式購物車 (Slide-over Bag) -->
-    <div x-show="cartOpen" x-cloak class="fixed inset-0 z-50 overflow-hidden">
-        <div @click="cartOpen = false" class="absolute inset-0 bg-black/40 backdrop-blur-[2px] transition-opacity"></div>
-        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white border-l border-[#E5E5E5] flex flex-col justify-between">
-            <div class="p-6 border-b border-[#E5E5E5] flex items-center justify-between">
-                <h2 class="text-xs font-medium tracking-[0.25em] uppercase">Shopping Bag (<span x-text="totalItems"></span>)</h2>
-                <button @click="cartOpen = false" class="text-xs tracking-[0.2em] uppercase hover:opacity-50">Close [✕]</button>
-            </div>
-
-            <div class="flex-1 overflow-y-auto p-6 space-y-6">
-                <template x-if="cart.length === 0">
-                    <div class="h-full flex flex-col items-center justify-center text-center py-20">
-                        <p class="text-xs tracking-[0.2em] uppercase text-[#666666] mb-4">Your bag is currently empty.</p>
-                        <button @click="cartOpen = false" class="border border-[#0A0A0A] px-6 py-3 text-[11px] tracking-[0.2em] uppercase hover:bg-[#0A0A0A] hover:text-white transition">
-                            Continue Shopping
-                        </button>
-                    </div>
-                </template>
-
-                <template x-for="item in cart" :key="item.id">
-                    <div class="flex gap-4 pb-6 border-b border-[#E5E5E5]">
-                        <div class="w-20 h-24 bg-[#0A0A0A] border border-[#E5E5E5] flex-shrink-0 overflow-hidden flex items-center justify-center">
-                            <template x-if="item.image">
-                                <img :src="item.image" :alt="item.name" class="w-full h-full object-cover">
-                            </template>
-                            <template x-if="!item.image">
-                                <span class="text-white/50 text-[8px] tracking-[0.2em] uppercase" x-text="'0' + item.id"></span>
-                            </template>
-                        </div>
-                        <div class="flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex justify-between">
-                                    <h4 class="text-xs font-medium tracking-[0.1em] uppercase" x-text="item.name"></h4>
-                                    <button @click="removeFromCart(item.id)" class="text-[11px] text-[#666666] hover:text-black">Remove</button>
-                                </div>
-                                <p class="text-xs text-[#666666] mt-1" x-text="'NT$ ' + item.price.toLocaleString()"></p>
-                            </div>
-                            <div class="flex items-center border border-[#E5E5E5] w-fit">
-                                <button @click="updateQty(item.id, -1)" class="px-2.5 py-1 text-xs hover:bg-[#F5F5F5]">-</button>
-                                <span class="px-3 py-1 text-xs" x-text="item.qty"></span>
-                                <button @click="updateQty(item.id, 1)" class="px-2.5 py-1 text-xs hover:bg-[#F5F5F5]">+</button>
-                            </div>
-                        </div>
-                    </div>
-                </template>
-            </div>
-
-            <div x-show="cart.length > 0" class="p-6 border-t border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
-                <div class="flex justify-between items-center text-sm tracking-[0.15em] uppercase">
-                    <span>Subtotal</span>
-                    <span class="font-medium" x-text="'NT$ ' + totalAmount.toLocaleString()"></span>
-                </div>
-                <p class="text-[11px] text-[#666666] font-light">請選擇您的結帳方式（台灣本地或海外國際）：</p>
-
-                <button @click="checkoutECPay()" class="w-full bg-[#0A0A0A] text-white border border-[#0A0A0A] py-3.5 text-xs tracking-[0.2em] uppercase hover:bg-white hover:text-[#0A0A0A] transition duration-300">
-                    Taiwan Checkout · 綠界科技 (ECPay)
-                </button>
-
-                <button @click="checkoutPayPal()" class="w-full bg-white text-[#0A0A0A] border border-[#0A0A0A] py-3.5 text-xs tracking-[0.2em] uppercase hover:bg-[#0A0A0A] hover:text-white transition duration-300">
-                    International Checkout · PayPal
-                </button>
-            </div>
-        </div>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <span class="hp-ed">Edition 01</span>
+        <span class="hp-zh" data-i18n-html="heroPanel">Taiwan Culture Collection<br>In Sampling</span>
+      </div>
     </div>
+  </div>
 
-    <!-- 網站互動與 3 個精選商品資料（image 欄位留空即自動顯示純黑畫面，日後填入 GitHub Raw 網址即可顯示獨照） -->
-    <script>
-        function storeApp() {
-            return {
-                cartOpen: false,
-                cart: [],
-                products: [
-                    {
-                        id: 1,
-                        category: 'Headwear',
-                        name: 'Sculpted Wool Fedora',
-                        price: 2680,
-                        description: '建築感寬簷羊毛呢帽，立體帽冠線條勾勒純粹輪廓。',
-                        image: ''
-                    },
-                    {
-                        id: 2,
-                        category: 'Headwear',
-                        name: 'Monolith Structured Cap',
-                        price: 1680,
-                        description: '高磅數斜紋純棉六片帽，極簡無標設計與霧黑金屬調節扣。',
-                        image: ''
-                    },
-                    {
-                        id: 3,
-                        category: 'Wearable Object',
-                        name: 'Raw Edge Bucket Hat',
-                        price: 1980,
-                        description: '重磅水洗帆布漁夫帽，不收邊工藝展現自然隨性的日常質感。',
-                        image: ''
-                    }
-                ],
-                get totalItems() {
-                    return this.cart.reduce((sum, item) => sum + item.qty, 0);
-                },
-                get totalAmount() {
-                    return this.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-                },
-                addToCart(product) {
-                    const existing = this.cart.find(i => i.id === product.id);
-                    if (existing) {
-                        existing.qty++;
-                    } else {
-                        this.cart.push({ ...product, qty: 1 });
-                    }
-                    this.cartOpen = true;
-                },
-                updateQty(id, delta) {
-                    const item = this.cart.find(i => i.id === id);
-                    if (!item) return;
-                    item.qty += delta;
-                    if (item.qty <= 0) {
-                        this.removeFromCart(id);
-                    }
-                },
-                removeFromCart(id) {
-                    this.cart = this.cart.filter(i => i.id !== id);
-                },
-                checkoutECPay() {
-                    alert('即將前往綠界科技 ECPay 結帳頁面（請先在程式碼中填入您的綠界收款連結）');
-                    // window.location.href = 'https://p.ecpay.com.tw/你的綠界連結';
-                },
-                checkoutPayPal() {
-                    alert('即將前往 PayPal 國際結帳頁面（請先在程式碼中填入您的 PayPal 連結）');
-                    // window.location.href = 'https://www.paypal.com/ncp/payment/你的PayPal連結';
-                }
-            }
-        }
-    </script>
+  <!-- COLLECTION -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-top">
+        <div><span class="kicker" data-i18n="secKicker">Curated Objects</span><h2 data-i18n="secTitle">The Collection</h2></div>
+        <span class="showing" data-i18n="showing">Showing 3 Editions</span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="shop-note" data-i18n="shopNote">Edition 01 is currently in sampling. Prices shown are projected prices; final pricing and the launch date will be announced once sampling is complete. Checkout on this page is a demo — no payment will be charged.</p>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philo" id="philosophy">
+    <div class="wrap">
+      <span class="kicker" data-i18n="philoKicker">Brand Philosophy</span>
+      <h2 data-i18n="philoTitle">“Unexpected forms, made wearable.”</h2>
+      <div class="rule-sm"></div>
+      <div class="philo-pair">
+        <p data-i18n="philo1">Auréole believes that beauty exists in everything.</p>
+      </div>
+      <div class="philo-pair">
+        <p data-i18n="philo2">We look within the familiar to uncover overlooked beauty, transforming it into unexpected forms.</p>
+      </div>
+      <div class="philo-pair" style="margin-bottom:0">
+        <p data-i18n="philo3">Each piece is designed to be worn—celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE / CONTACT -->
+  <section id="contact" style="padding-top:76px">
+    <div class="wrap">
+      <div class="sec-top" style="margin-bottom:44px">
+        <div><span class="kicker" data-i18n="guideKicker">Guide &amp; Contact</span><h2 style="font-size:1.3rem" data-i18n="guideTitle">Size &amp; Ordering</h2></div>
+      </div>
+      <div class="guide-grid">
+        <div class="panel">
+          <h3 data-i18n="sizeTitle">Size Guide</h3>
+          <div class="size-row"><b>S</b><span>54 – 56 cm</span><span data-i18n="sizeS">Close fit</span></div>
+          <div class="size-row"><b>M</b><span>56 – 58 cm</span><span data-i18n="sizeM">Fits most</span></div>
+          <div class="size-row"><b>L</b><span>58 – 60 cm</span><span data-i18n="sizeL">Relaxed fit</span></div>
+          <p class="note" data-i18n="sizeNote">How to measure: wrap a soft tape around just above your eyebrows and the tops of your ears. If you are between sizes, we recommend sizing up.</p>
+          <p class="note" data-i18n="shipNote">Shipping &amp; Returns: complimentary shipping on orders over NT$3,000, with worldwide delivery available. Final shipping and returns policies will be announced at launch.</p>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="orderTitle">How to Order (Demo)</h3>
+          <ol class="steps">
+            <li data-i18n-html="step1"><b>01 — Select</b>　Add your favourite pieces to your bag and adjust the quantities.</li>
+            <li data-i18n-html="step2"><b>02 — Details</b>　Enter your name, phone, email and delivery address.</li>
+            <li data-i18n-html="step3"><b>03 — Payment (Demo)</b>　Complete the demo payment with a test card. No real charge will be made — please do not enter a real card number.</li>
+            <li data-i18n-html="step4"><b>04 — Confirmed</b>　A demo order number is generated; this is how ordering will work once the collection launches.</li>
+          </ol>
+          <p class="note"><span data-i18n="contactLabel">Contact</span>: Instagram <a href="https://www.instagram.com/Aureole_official" target="_blank" rel="noopener">@Aureole_official</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-main">
+      <div>
+        <p class="foot-brand">AURÉOLE</p>
+        <p class="foot-tag" data-i18n="mastTag">Wearable Art &amp; Headwear · Handcrafted Excellence · Taipei, Taiwan</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer links">
+        <a href="https://www.instagram.com/Aureole_official" target="_blank" rel="noopener">Instagram</a>
+        <a href="#contact" data-i18n="footShip">Shipping &amp; Returns</a>
+        <a href="#shop" data-i18n="navCollection">Collection</a>
+      </nav>
+    </div>
+    <p class="fineprint" data-i18n="fineprint">This page is a demo store for Auréole: the Edition 01 styles are confirmed pieces currently in sampling, and checkout is a demo flow — no payment will be charged and no goods will be shipped.</p>
+    <div class="foot-base">
+      <span data-i18n="footRights">© 2026 Auréole. All Rights Reserved.</span>
+      <span data-i18n="footRegion">Taiwan &amp; Worldwide</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer-head"><h3 data-i18n="bagTitle">Shopping Bag</h3><button class="icon-btn" id="closeCart" aria-label="Close bag">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" hidden>
+    <div class="free-ship" id="shipHint"></div>
+    <div class="sum-row"><span data-i18n="subtotal">Subtotal</span><span id="subTotal">NT$0</span></div>
+    <div class="sum-row"><span data-i18n="shipping">Shipping</span><span id="shipFee">NT$0</span></div>
+    <div class="sum-row grand"><span data-i18n="total">Total</span><span id="grandTotal">NT$0</span></div>
+    <button class="btn btn-dark full" id="goCheckout" style="margin-top:14px" data-i18n="goCheckout">Proceed to Checkout (Demo)</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h3 id="ckTitle">Checkout</h3><div class="step-dots" aria-hidden="true"><i id="dot1" class="on"></i><i id="dot2"></i><i id="dot3"></i></div></div>
+      <button class="icon-btn" id="closeCheckout" aria-label="Close checkout">✕</button>
+    </div>
+    <div class="sheet-body">
+      <form id="stepInfo" novalidate>
+        <div class="order-mini" id="orderMini"></div>
+        <fieldset><legend data-i18n="shipLegend">Shipping Details</legend>
+          <div class="f-grid two">
+            <label class="fl"><span data-i18n="fName">Name</span><input name="name" autocomplete="name" data-i18n-ph="phName" placeholder="Your name"><span class="err" data-i18n="errName">Please enter your name</span></label>
+            <label class="fl"><span data-i18n="fPhone">Mobile</span><input name="phone" autocomplete="tel" inputmode="tel" placeholder="0912-345-678"><span class="err" data-i18n="errPhone">Please enter a mobile number (at least 9 digits)</span></label>
+          </div>
+          <div class="f-grid" style="margin-top:14px">
+            <label class="fl">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="err" data-i18n="errEmail">Please enter a valid email</span></label>
+            <label class="fl"><span data-i18n="fAddress">Delivery Address</span><input name="address" autocomplete="street-address" data-i18n-ph="phAddress" placeholder="No. 1, Section 1, Road, Taipei"><span class="err" data-i18n="errAddress">Please enter your delivery address</span></label>
+            <label class="fl"><span data-i18n="fNote">Note (optional)</span><input name="note" data-i18n-ph="phNote" placeholder="e.g. Size M, please"></label>
+          </div>
+        </fieldset>
+        <div class="sheet-actions"><button type="button" class="btn" id="backToCart" data-i18n="backToBag">Back to Bag</button><button type="submit" class="btn btn-dark" data-i18n="nextPay">Next: Payment (Demo)</button></div>
+      </form>
+
+      <form id="stepCard" hidden novalidate>
+        <div class="demo-note"><span class="dn-label">Demo Checkout</span><span data-i18n-html="demoNote"><b>This is a demo checkout — no payment will be charged.</b> Please use the test card below, and <b>do not enter a real credit card</b>.</span></div>
+        <fieldset><legend data-i18n="payLegend">Card Payment (Demo)</legend>
+          <div class="f-grid"><label class="fl"><span data-i18n="fCardNum">Card Number</span><input name="cardnum" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="19"><span class="err" data-i18n="errCardNum">Please enter the 16-digit test card number</span><span class="test-card"><span><span data-i18n="testCardLabel">Test card:</span> <b>4242 4242 4242 4242</b></span><button type="button" class="copy-btn" id="fillTest" data-i18n="fillTest">Auto-fill</button></span></label></div>
+          <div class="f-grid two" style="margin-top:14px">
+            <label class="fl"><span data-i18n="fExp">Expiry (MM / YY)</span><input name="exp" inputmode="numeric" placeholder="12 / 28" maxlength="7"><span class="err" data-i18n="errExp">Please enter the expiry date</span></label>
+            <label class="fl"><span data-i18n="fCvc">Security Code (CVC)</span><input name="cvc" inputmode="numeric" placeholder="123" maxlength="4"><span class="err" data-i18n="errCvc">Please enter the 3-digit security code</span></label>
+          </div>
+          <div class="f-grid" style="margin-top:14px"><label class="fl"><span data-i18n="fCardName">Cardholder Name</span><input name="cardname" autocomplete="cc-name" placeholder="WANG ZHONG HUI"><span class="err" data-i18n="errCardName">Please enter the cardholder name</span></label></div>
+        </fieldset>
+        <div class="order-mini" id="orderMini2"></div>
+        <div class="sheet-actions"><button type="button" class="btn" id="backToInfo" data-i18n="backStep">Back</button><button type="submit" class="btn btn-dark" id="payBtn"><span class="spinner" id="paySpin"></span><span id="payLabel">Confirm Payment (Demo)</span></button></div>
+      </form>
+
+      <div id="stepDone" class="success" hidden>
+        <h3 data-i18n="doneTitle">Demo Order Confirmed</h3>
+        <p data-i18n-html="doneText">Thank you for walking through Auréole's first checkout with us.<br>This order is a demo — <b>no payment has been charged and nothing will be shipped</b>.</p>
+        <div class="order-no" id="orderNo">AU-0000</div>
+        <div class="order-mini" id="orderMini3" style="text-align:left"></div>
+        <div class="sheet-actions"><button class="btn btn-dark full" id="doneClose" data-i18n="doneClose">Continue Shopping</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var NT = function(n){ return "NT$" + n.toLocaleString("zh-Hant-TW"); };
+
+  var I18N = {
+    en: {
+      topbar:"Complimentary Shipping on Orders Over NT$ 3,000 · Worldwide Delivery Available",
+      mastTag:"Wearable Art & Headwear · Handcrafted Excellence · Taipei, Taiwan",
+      navCollection:"Collection", navPhilosophy:"Philosophy", navContact:"Contact",
+      bag:"Bag", bagTitle:"Shopping Bag",
+      heroKicker:"Edition 01 — Taiwan Culture · Headwear & Wearable Objects",
+      heroTitle:"“Unexpected forms,<br>made wearable.”",
+      heroText:"Everyday silhouettes, reshaped into wearable contemporary art. Auréole crafts headwear with restrained lines and structural tailoring, framing the unique aura everyone is born with. Edition 01 draws its forms from Taiwanese culture — <b>custard apple, xiaolongbao, lantern</b>.",
+      ctaExplore:"Explore Collection", ctaPhilosophy:"Philosophy",
+      heroPanel:"Taiwan Culture Collection<br>In Sampling",
+      secKicker:"Curated Objects", secTitle:"The Collection", showing:"Showing 3 Editions",
+      shopNote:"Edition 01 is currently in sampling. Prices shown are projected prices; final pricing and the launch date will be announced once sampling is complete. Checkout on this page is a demo — no payment will be charged.",
+      philoKicker:"Brand Philosophy", philoTitle:"“Unexpected forms, made wearable.”",
+      philo1:"Auréole believes that beauty exists in everything.",
+      philo2:"We look within the familiar to uncover overlooked beauty, transforming it into unexpected forms.",
+      philo3:"Each piece is designed to be worn—celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.",
+      guideKicker:"Guide & Contact", guideTitle:"Size & Ordering",
+      sizeTitle:"Size Guide", sizeS:"Close fit", sizeM:"Fits most", sizeL:"Relaxed fit",
+      sizeNote:"How to measure: wrap a soft tape around just above your eyebrows and the tops of your ears. If you are between sizes, we recommend sizing up.",
+      shipNote:"Shipping & Returns: complimentary shipping on orders over NT$3,000, with worldwide delivery available. Final shipping and returns policies will be announced at launch.",
+      orderTitle:"How to Order (Demo)",
+      step1:"<b>01 — Select</b>　Add your favourite pieces to your bag and adjust the quantities.",
+      step2:"<b>02 — Details</b>　Enter your name, phone, email and delivery address.",
+      step3:"<b>03 — Payment (Demo)</b>　Complete the demo payment with a test card. No real charge will be made — please do not enter a real card number.",
+      step4:"<b>04 — Confirmed</b>　A demo order number is generated; this is how ordering will work once the collection launches.",
+      contactLabel:"Contact",
+      footShip:"Shipping & Returns",
+      fineprint:"This page is a demo store for Auréole: the Edition 01 styles are confirmed pieces currently in sampling, and checkout is a demo flow — no payment will be charged and no goods will be shipped.",
+      footRights:"© 2026 Auréole. All Rights Reserved.", footRegion:"Taiwan & Worldwide",
+      subtotal:"Subtotal", shipping:"Shipping", total:"Total",
+      goCheckout:"Proceed to Checkout (Demo)",
+      shipLegend:"Shipping Details",
+      fName:"Name", fPhone:"Mobile", fAddress:"Delivery Address", fNote:"Note (optional)",
+      phName:"Your name", phAddress:"No. 1, Section 1, Road, Taipei", phNote:"e.g. Size M, please",
+      errName:"Please enter your name", errPhone:"Please enter a mobile number (at least 9 digits)",
+      errEmail:"Please enter a valid email", errAddress:"Please enter your delivery address",
+      backToBag:"Back to Bag", nextPay:"Next: Payment (Demo)",
+      demoNote:"<b>This is a demo checkout — no payment will be charged.</b> Please use the test card below, and <b>do not enter a real credit card</b>.",
+      payLegend:"Card Payment (Demo)", fCardNum:"Card Number", testCardLabel:"Test card:", fillTest:"Auto-fill",
+      errCardNum:"Please enter the 16-digit test card number",
+      fExp:"Expiry (MM / YY)", errExp:"Please enter the expiry date",
+      fCvc:"Security Code (CVC)", errCvc:"Please enter the 3-digit security code",
+      fCardName:"Cardholder Name", errCardName:"Please enter the cardholder name",
+      backStep:"Back", payLabel:"Confirm Payment (Demo)", processing:"Processing demo payment…",
+      doneTitle:"Demo Order Confirmed",
+      doneText:"Thank you for walking through Auréole's first checkout with us.<br>This order is a demo — <b>no payment has been charged and nothing will be shipped</b>.",
+      doneClose:"Continue Shopping",
+      ck1:"Checkout — Shipping Details", ck2:"Checkout — Payment (Demo)", ck3:"Order Complete",
+      priceNote:"Projected Price", addBtn:"Add to Bag", addedBtn:"Added ✓",
+      perPiece:" / piece", remove:"Remove", freeShipWord:"Free",
+      emptyTitle:"Your bag is empty.", emptyBtn:"View Edition 01",
+      shipHintFree:"Free shipping unlocked (orders over NT$3,000) — shipping NT$0",
+      shipHintMore:"Add {amt} more for free shipping",
+      toastAdded:"{name} added to your bag",
+      toastEmptyBag:"Your bag is empty — pick a hat first",
+      toastFormBad:"Some details are still missing — please check again",
+      toastCardBad:"Card details are incomplete",
+      toastTestFilled:"Test card filled in — this is a demo, no charge will be made",
+      orderNoLabel:"Order No. {no} (Demo)", recipient:"Recipient", shipTo:"Delivery Address",
+      decLabel:"Decrease quantity", incLabel:"Increase quantity"
+    },
+    zh: {
+      topbar:"訂單滿 NT$ 3,000 免運 · 提供全球配送",
+      mastTag:"可穿戴藝術與帽飾 · 精湛工藝 · 台北，台灣",
+      navCollection:"商品系列", navPhilosophy:"品牌理念", navContact:"聯絡我們",
+      bag:"購物袋", bagTitle:"購物袋",
+      heroKicker:"第一系列 — 台灣文化 · 帽飾與可穿戴物件",
+      heroTitle:"「意想不到的形，<br>化為可穿戴的藝術。」",
+      heroText:"將日常輪廓重塑為可穿戴的當代藝術。Auréole 以克制的線條與結構剪裁打造帽款，襯托每個人與生俱來的獨特光暈。第一系列取形於台灣文化——<b>釋迦、小籠包、燈籠</b>。",
+      ctaExplore:"探索系列", ctaPhilosophy:"品牌理念",
+      heroPanel:"台灣文化系列<br>打樣中",
+      secKicker:"精選物件", secTitle:"商品系列", showing:"共 3 款",
+      shopNote:"第一系列目前打樣中，售價為預計售價，正式定價與開賣時間將於打樣完成後公布。本頁結帳為示範流程，不會真的扣款。",
+      philoKicker:"品牌理念", philoTitle:"「意想不到的形，化為可穿戴的藝術。」",
+      philo1:"Auréole 相信，萬物皆有其美。",
+      philo2:"我們從習以為常的事物中尋找被忽略的美，將它轉化為意想不到的形。",
+      philo3:"每一件作品都為配戴而設計——致敬每一個早已擁有光環、獨自發光，且無可取代的藝術品般的生命。",
+      guideKicker:"購買指南與聯絡", guideTitle:"尺寸與訂購",
+      sizeTitle:"頭圍尺寸", sizeS:"貼合", sizeM:"大多數人適穿", sizeL:"寬鬆",
+      sizeNote:"量法：用軟尺繞眉毛上方與耳朵上緣一圈。介於兩個尺寸之間，建議選大一號。",
+      shipNote:"運送與退換貨：訂單滿 NT$3,000 免運，提供全球配送。正式出貨與退換貨政策將於開賣時公布。",
+      orderTitle:"訂購流程（示範）",
+      step1:"<b>01 — 挑選</b>　把喜歡的款式加入購物袋，可調整數量。",
+      step2:"<b>02 — 填寫</b>　姓名、電話、Email 與收件地址。",
+      step3:"<b>03 — 付款（示範）</b>　使用測試卡號完成示範付款，不會真的扣款，請勿輸入真實卡號。",
+      step4:"<b>04 — 成立</b>　產生示範訂單編號；正式開賣後，流程就是這樣。",
+      contactLabel:"聯絡方式",
+      footShip:"運送與退換貨",
+      fineprint:"本頁為 Auréole 示範店舖：第一系列為已確認之打樣款式，結帳為示範流程，不會真的扣款、不會真的出貨。",
+      footRights:"© 2026 Auréole. 版權所有。", footRegion:"台灣 · 全球",
+      subtotal:"小計", shipping:"運費", total:"總計",
+      goCheckout:"前往結帳（示範）",
+      shipLegend:"收件資料",
+      fName:"姓名", fPhone:"手機", fAddress:"收件地址", fNote:"備註（可不填）",
+      phName:"王小慧", phAddress:"台北市○○區○○路 1 號", phNote:"例如：想要 M 號",
+      errName:"請填寫姓名", errPhone:"請填寫手機（至少 9 碼數字）",
+      errEmail:"請填寫正確的 Email", errAddress:"請填寫收件地址",
+      backToBag:"回購物袋", nextPay:"下一步：付款（示範）",
+      demoNote:"<b>這是示範結帳，不會真的扣款。</b>請使用下方測試卡號，<b>不要輸入真實信用卡</b>。",
+      payLegend:"信用卡付款（示範）", fCardNum:"卡號", testCardLabel:"測試卡號：", fillTest:"一鍵帶入",
+      errCardNum:"請輸入 16 碼測試卡號",
+      fExp:"有效期限（MM / YY）", errExp:"請輸入有效期限",
+      fCvc:"安全碼 CVC", errCvc:"請輸入 3 碼安全碼",
+      fCardName:"持卡人姓名", errCardName:"請填寫持卡人姓名",
+      backStep:"上一步", payLabel:"確認付款（示範）", processing:"示範付款處理中…",
+      doneTitle:"示範訂單成立",
+      doneText:"謝謝你陪 Auréole 走完第一次結帳。<br>這筆訂單是示範，<b>沒有真的扣款、也不會出貨</b>。",
+      doneClose:"繼續逛逛",
+      ck1:"結帳 — 收件資料", ck2:"結帳 — 付款（示範）", ck3:"訂單完成",
+      priceNote:"預計售價", addBtn:"加入購物袋", addedBtn:"已加入 ✓",
+      perPiece:" / 頂", remove:"移除", freeShipWord:"免運",
+      emptyTitle:"購物袋還是空的。", emptyBtn:"看第一系列",
+      shipHintFree:"已達免運門檻（滿 NT$3,000），運費 NT$0",
+      shipHintMore:"再買 {amt} 即享免運",
+      toastAdded:"{name} 已加入購物袋",
+      toastEmptyBag:"購物袋是空的，先挑一頂帽子吧",
+      toastFormBad:"有些資料還沒填好，再檢查一下喔",
+      toastCardBad:"卡片資料還不完整喔",
+      toastTestFilled:"測試卡已帶入，這是示範不會扣款",
+      orderNoLabel:"訂單編號 {no}（示範）", recipient:"收件人", shipTo:"配送地址",
+      decLabel:"減少數量", incLabel:"增加數量"
+    }
+  };
+  var lang = "en";
+  function T(key){ return I18N[lang][key] || key; }
+
+  var PRODUCTS = [
+    { id:"custard-apple", cat:{en:"Headwear", zh:"帽飾"}, name:{en:"Custard Apple Cap", zh:"釋迦摩尼帽款"}, price:4800, ed:"Edition 01",
+      desc:{en:"Custard apple scales gathered into a structured crown — a sculptural silhouette at first glance.", zh:"釋迦鱗片結構收成帽冠，立體分格，遠看是雕塑輪廓。"} },
+    { id:"xiaolongbao", cat:{en:"Headwear", zh:"帽飾"}, name:{en:"Xiaolongbao White Cap", zh:"白色小籠包帽款"}, price:4200, ed:"Edition 02",
+      desc:{en:"Pleats drawn up and gathered to a knot, the rest kept to a minimal white — only the structure remains.", zh:"收摺向上收攏成結，其餘回到極簡的白，只留結構。"} },
+    { id:"lantern", cat:{en:"Wearable Object", zh:"可穿戴物件"}, name:{en:"Lantern Hat — Rouge", zh:"燈籠帽款"}, price:4600, ed:"Edition 03",
+      desc:{en:"The rounded body of a red lantern, divided by gold-thread meridians — festivity tailored into fashion proportions.", zh:"紅色燈籠的圓潤帽身以金線分經緯，喜氣收進時裝比例。"} }
+  ];
+  var byId = {}; PRODUCTS.forEach(function(p){ byId[p.id]=p; });
+
+  var grid = document.getElementById("grid");
+  function renderProducts(){
+    grid.innerHTML = "";
+    PRODUCTS.forEach(function(p){
+      var card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML =
+        '<div class="card-art"><span>'+p.ed+'</span></div>'
+        + '<div class="card-meta"><div class="meta-row"><span class="meta-cat">'+p.cat[lang]+'</span>'
+        + '<span class="meta-price">'+NT(p.price)+'<small>'+T("priceNote")+'</small></span></div>'
+        + '<h3>'+p.name[lang]+'</h3>'
+        + '<p class="desc">'+p.desc[lang]+'</p>'
+        + '<button class="add-btn" data-add="'+p.id+'">'+T("addBtn")+'</button></div>';
+      grid.appendChild(card);
+    });
+  }
+
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400); }
+
+  var cart = {};
+  var cartCount = document.getElementById("cartCount"), cartBody = document.getElementById("cartBody"), cartFoot = document.getElementById("cartFoot");
+  var FREE_SHIP = 3000, SHIP = 120;
+  function totals(){ var sub=0,count=0; Object.keys(cart).forEach(function(id){ sub+=byId[id].price*cart[id]; count+=cart[id]; }); var ship = sub===0?0:(sub>=FREE_SHIP?0:SHIP); return {sub:sub,ship:ship,grand:sub+ship,count:count}; }
+  function summaryHTML(){ var t=totals(); return '<div class="sum-row"><span>'+T("subtotal")+'</span><span>'+NT(t.sub)+'</span></div><div class="sum-row"><span>'+T("shipping")+'</span><span>'+(t.ship===0&&t.sub>0?T("freeShipWord"):NT(t.ship))+'</span></div><div class="sum-row grand"><span>'+T("total")+'</span><span>'+NT(t.grand)+'</span></div>'; }
+  function renderCart(){
+    var t = totals(); cartCount.textContent = t.count;
+    var ids = Object.keys(cart);
+    if(!ids.length){
+      cartBody.innerHTML = '<div class="empty-cart"><span class="en">'+T("emptyTitle")+'</span><br><button class="btn btn-dark" id="emptyShop">'+T("emptyBtn")+'</button></div>';
+      cartFoot.hidden = true;
+      var b = document.getElementById("emptyShop"); if(b) b.addEventListener("click", function(){ closeDrawer(); document.getElementById("shop").scrollIntoView({behavior:"smooth"}); });
+      return;
+    }
+    cartBody.innerHTML = "";
+    ids.forEach(function(id){
+      var p = byId[id], qty = cart[id], row = document.createElement("div"); row.className = "cart-item";
+      row.innerHTML = '<div class="ci-art">'+p.ed.replace("Edition ","ED ")+'</div><div class="ci-main"><h4>'+p.name[lang]+'</h4><div class="ci-price">'+NT(p.price)+T("perPiece")+'</div><span class="qty"><button data-dec="'+id+'" aria-label="'+T("decLabel")+'">−</button><output>'+qty+'</output><button data-inc="'+id+'" aria-label="'+T("incLabel")+'">+</button></span></div><div class="ci-right"><span class="ci-total">'+NT(p.price*qty)+'</span><button class="remove-btn" data-remove="'+id+'">'+T("remove")+'</button></div>';
+      cartBody.appendChild(row);
+    });
+    cartFoot.hidden = false;
+    document.getElementById("subTotal").textContent = NT(t.sub);
+    document.getElementById("shipFee").textContent = t.ship===0 ? T("freeShipWord") : NT(t.ship);
+    document.getElementById("grandTotal").textContent = NT(t.grand);
+    document.getElementById("shipHint").textContent = t.ship===0 ? T("shipHintFree") : T("shipHintMore").replace("{amt}", NT(FREE_SHIP - t.sub));
+  }
+
+  document.addEventListener("click", function(e){
+    var add = e.target.closest("[data-add]");
+    if(add){ var id = add.getAttribute("data-add"); cart[id]=(cart[id]||0)+1; renderCart(); add.classList.add("added"); var old=add.textContent; add.textContent=T("addedBtn"); setTimeout(function(){ add.classList.remove("added"); add.textContent=old; },1300); showToast(T("toastAdded").replace("{name}", byId[id].name[lang])); return; }
+    var inc = e.target.closest("[data-inc]"); if(inc){ cart[inc.getAttribute("data-inc")]++; renderCart(); return; }
+    var dec = e.target.closest("[data-dec]"); if(dec){ var d=dec.getAttribute("data-dec"); cart[d]--; if(cart[d]<=0) delete cart[d]; renderCart(); return; }
+    var rem = e.target.closest("[data-remove]"); if(rem){ delete cart[rem.getAttribute("data-remove")]; renderCart(); return; }
+  });
+
+  var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+  function openDrawer(){ drawer.classList.add("open"); scrim.classList.add("open"); drawer.setAttribute("aria-hidden","false"); }
+  function closeDrawer(){ drawer.classList.remove("open"); scrim.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); }
+  document.getElementById("openCart").addEventListener("click", openDrawer);
+  document.getElementById("closeCart").addEventListener("click", closeDrawer);
+  scrim.addEventListener("click", closeDrawer);
+
+  var modal = document.getElementById("checkoutModal");
+  var stepInfo = document.getElementById("stepInfo"), stepCard = document.getElementById("stepCard"), stepDone = document.getElementById("stepDone");
+  var buyer = {};
+  var currentStep = 1;
+  function showStep(n){
+    currentStep = n;
+    stepInfo.hidden = n!==1; stepCard.hidden = n!==2; stepDone.hidden = n!==3;
+    document.getElementById("dot1").className = n>=1?"on":""; document.getElementById("dot2").className = n>=2?"on":""; document.getElementById("dot3").className = n>=3?"on":"";
+    document.getElementById("ckTitle").textContent = n===1?T("ck1"):(n===2?T("ck2"):T("ck3"));
+    modal.scrollTop = 0;
+  }
+  function openCheckout(){
+    if(!Object.keys(cart).length){ showToast(T("toastEmptyBag")); return; }
+    document.getElementById("orderMini").innerHTML = summaryHTML();
+    document.getElementById("orderMini2").innerHTML = summaryHTML();
+    closeDrawer(); modal.classList.add("open"); showStep(1);
+  }
+  function closeCheckout(){ modal.classList.remove("open"); }
+  document.getElementById("goCheckout").addEventListener("click", openCheckout);
+  document.getElementById("closeCheckout").addEventListener("click", closeCheckout);
+  document.getElementById("backToCart").addEventListener("click", function(){ closeCheckout(); openDrawer(); });
+  document.getElementById("backToInfo").addEventListener("click", function(){ showStep(1); });
+  modal.addEventListener("click", function(e){ if(e.target===modal) closeCheckout(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeCheckout(); closeDrawer(); } });
+
+  function markInvalid(input, bad){ var label = input.closest("label.fl"); if(label) label.classList.toggle("invalid", bad); return !bad; }
+  stepInfo.addEventListener("submit", function(e){
+    e.preventDefault(); var f = stepInfo.elements, ok = true;
+    buyer.name = f.name.value.trim(); buyer.phone = f.phone.value.trim(); buyer.email = f.email.value.trim(); buyer.address = f.address.value.trim(); buyer.note = f.note.value.trim();
+    ok = markInvalid(f.name, !buyer.name) && ok;
+    ok = markInvalid(f.phone, buyer.phone.replace(/\D/g,"").length < 9) && ok;
+    ok = markInvalid(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email)) && ok;
+    ok = markInvalid(f.address, buyer.address.length < 6) && ok;
+    if(!ok){ showToast(T("toastFormBad")); return; }
+    document.getElementById("orderMini2").innerHTML = summaryHTML(); showStep(2);
+  });
+
+  var cardnum = stepCard.elements.cardnum, exp = stepCard.elements.exp, cvc = stepCard.elements.cvc;
+  cardnum.addEventListener("input", function(){ var v = cardnum.value.replace(/\D/g,"").slice(0,16); cardnum.value = v.replace(/(.{4})/g,"$1 ").trim(); });
+  exp.addEventListener("input", function(){ var v = exp.value.replace(/\D/g,"").slice(0,4); exp.value = v.length>2 ? v.slice(0,2)+" / "+v.slice(2) : v; });
+  cvc.addEventListener("input", function(){ cvc.value = cvc.value.replace(/\D/g,"").slice(0,4); });
+  document.getElementById("fillTest").addEventListener("click", function(){
+    cardnum.value = "4242 4242 4242 4242"; exp.value = "12 / 28"; cvc.value = "123";
+    if(buyer.name && !stepCard.elements.cardname.value) stepCard.elements.cardname.value = buyer.name;
+    showToast(T("toastTestFilled"));
+  });
+
+  stepCard.addEventListener("submit", function(e){
+    e.preventDefault(); var f = stepCard.elements, ok = true;
+    ok = markInvalid(f.cardnum, f.cardnum.value.replace(/\D/g,"").length !== 16) && ok;
+    ok = markInvalid(f.exp, f.exp.value.replace(/\D/g,"").length !== 4) && ok;
+    ok = markInvalid(f.cvc, f.cvc.value.replace(/\D/g,"").length < 3) && ok;
+    ok = markInvalid(f.cardname, !f.cardname.value.trim()) && ok;
+    if(!ok){ showToast(T("toastCardBad")); return; }
+    var btn = document.getElementById("payBtn"); btn.disabled = true;
+    document.getElementById("paySpin").style.display = "inline-block";
+    document.getElementById("payLabel").textContent = T("processing");
+    setTimeout(function(){
+      btn.disabled = false; document.getElementById("paySpin").style.display = "none"; document.getElementById("payLabel").textContent = T("payLabel");
+      var no = "AU-" + Math.floor(100000 + Math.random()*900000);
+      document.getElementById("orderNo").textContent = T("orderNoLabel").replace("{no}", no);
+      document.getElementById("orderMini3").innerHTML = '<div class="sum-row"><span>'+T("recipient")+'</span><span>'+buyer.name+'</span></div><div class="sum-row"><span>'+T("shipTo")+'</span><span>'+buyer.address+'</span></div>' + summaryHTML();
+      cart = {}; renderCart(); showStep(3);
+    }, 1400);
+  });
+  document.getElementById("doneClose").addEventListener("click", function(){ closeCheckout(); document.getElementById("shop").scrollIntoView({behavior:"smooth"}); });
+
+  /* language switching — in-memory only for this session */
+  var langEn = document.getElementById("langEn"), langZh = document.getElementById("langZh");
+  function applyLang(next){
+    lang = next;
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    langEn.classList.toggle("active", lang === "en");
+    langZh.classList.toggle("active", lang === "zh");
+    langEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    langZh.setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.getAttribute("data-i18n"); if(I18N[lang][key]) el.textContent = I18N[lang][key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      var key = el.getAttribute("data-i18n-html"); if(I18N[lang][key]) el.innerHTML = I18N[lang][key];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      var key = el.getAttribute("data-i18n-ph"); if(I18N[lang][key]) el.setAttribute("placeholder", I18N[lang][key]);
+    });
+    document.getElementById("payLabel").textContent = T("payLabel");
+    renderProducts();
+    renderCart();
+    if(modal.classList.contains("open")) showStep(currentStep);
+  }
+  langEn.addEventListener("click", function(){ applyLang("en"); });
+  langZh.addEventListener("click", function(){ applyLang("zh"); });
+
+  applyLang("en");
+})();
+</script>
 </body>
 </html>
