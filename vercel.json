@@ -1,0 +1,5 @@
+{
+  "buildCommand": "base64 -d hero.mp4.b64 > hero.mp4 && base64 -d hero-poster.jpg.b64 > hero-poster.jpg",
+  "outputDirectory": ".",
+  "framework": null
+}
