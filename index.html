@@ -425,8 +425,19 @@ legend{font-weight:400;margin-bottom:14px;font-size:.72rem;letter-spacing:.24em;
 .f-grid{display:grid;gap:14px}
 @media(min-width:560px){.f-grid.two{grid-template-columns:1fr 1fr}}
 label.fl{display:grid;gap:7px;font-size:.85rem}
-label.fl input{border:1px solid var(--line);border-radius:0;padding:12px 14px;font:inherit;background:#fff;color:var(--ink);width:100%}
-label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
+label.fl input,label.fl select{border:1px solid var(--line);border-radius:0;padding:12px 14px;font:inherit;background:#fff;color:var(--ink);width:100%;min-height:49px}
+label.fl select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-color:var(--ink)}
+.invalid select{border-color:#b02340}
+.ship-box{border:1px solid var(--line);padding:16px 18px;margin-top:18px}
+.ship-box .sum-row{padding:2px 0}
+.ship-box .ship-zone{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.ship-box .ship-fee{font-size:1.05rem;font-weight:500}
+.ship-box p{margin:8px 0 0;color:var(--muted);font-size:.82rem;line-height:1.8}
+.ship-box.blocked{border-color:var(--rouge)}
+.ship-box.blocked .ship-zone{color:var(--rouge)}
+.ship-box.blocked p{color:var(--body)}
+.ship-box a{text-underline-offset:3px}
 .err{color:#b02340;font-size:.8rem;display:none}
 .invalid input{border-color:#b02340}.invalid .err{display:block}
 .demo-note{background:var(--panel);padding:16px 18px;font-size:.9rem;line-height:1.85;margin-bottom:22px}
@@ -734,11 +745,18 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
           </div>
           <div class="f-grid" style="margin-top:14px">
             <label class="fl">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="err" data-i18n="errEmail">Please enter a valid email</span></label>
+          </div>
+          <div class="f-grid two" style="margin-top:14px">
+            <label class="fl"><span data-i18n="fCountry">Country / Region</span><select name="country" id="countrySelect" autocomplete="country"></select><span class="err" data-i18n="errCountry">Please select your country / region</span></label>
+            <label class="fl"><span data-i18n="fPostal">Postal Code / ZIP</span><input name="postal" autocomplete="postal-code" data-i18n-ph="phPostal" placeholder="e.g. 10001"><span class="err" data-i18n="errPostal">Please enter your postal code / ZIP</span></label>
+          </div>
+          <div class="f-grid" style="margin-top:14px">
             <label class="fl"><span data-i18n="fAddress">Delivery Address</span><input name="address" autocomplete="street-address" data-i18n-ph="phAddress" placeholder="No. 1, Section 1, Road, Taipei"><span class="err" data-i18n="errAddress">Please enter your delivery address</span></label>
             <label class="fl"><span data-i18n="fNote">Note (optional)</span><input name="note" data-i18n-ph="phNote" placeholder="e.g. Please leave at the front desk"></label>
           </div>
+          <div class="ship-box" id="shipBox" aria-live="polite"></div>
         </fieldset>
-        <div class="sheet-actions"><button type="button" class="btn" id="backToCart" data-i18n="backToBag">Back to Bag</button><button type="submit" class="btn btn-dark" data-i18n="nextPay">Next: Payment (Demo)</button></div>
+        <div class="sheet-actions"><button type="button" class="btn" id="backToCart" data-i18n="backToBag">Back to Bag</button><button type="submit" class="btn btn-dark" id="nextPayBtn" data-i18n="nextPay">Next: Payment (Demo)</button></div>
       </form>
 
       <form id="stepCard" hidden novalidate>
@@ -841,12 +859,12 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       sizeCustom:"<b>59 cm or above</b>　Please message us on Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\">@Aureole_official</a> for a made-to-measure piece.",
       orderTitle:"03 — Ordering Steps",
       step1:"<b>01 — Select</b>　Choose your style, tap Add to Bag, then select your size (S 54 / M 56 / L 58 cm) and adjust the quantities in your bag.",
-      step2:"<b>02 — Details</b>　Enter your name, phone, email and delivery address.",
+      step2:"<b>02 — Details</b>　Enter your name, phone, email, country and delivery address — shipping appears automatically once you select your country.",
       step3:"<b>03 — Payment (Demo)</b>　Complete the demo payment with a test card. No real charge will be made — please do not enter a real card number.",
       step4:"<b>04 — Handmade to Order</b>　Once confirmed, your hat is crafted by hand over 14–21 days (shipping not included) before dispatch. Demo orders generate a demo order number only.",
       notesTitle:"04 — Please Note",
       noteHandmade:"<b>Handmade</b>　Each hat is made to order by hand, so slight variations from piece to piece are part of its character.",
-      noteShipping:"<b>Shipping</b>　Worldwide delivery is available. Shipping is borne by the customer and calculated at checkout according to the delivery destination.",
+      noteShipping:"<b>Shipping</b>　Worldwide delivery is available. Shipping is borne by the customer: Taiwan NT$120, Asia NT$800, Europe NT$1,400, United States &amp; Canada NT$1,400, Oceania NT$1,200, other regions NT$1,800; each additional hat NT$400. It is calculated automatically at checkout once you select your country. Import duties and taxes, if any, are the responsibility of the recipient.",
       noteFur:"<b>Natural fur</b>　Select styles feature a natural mink fur pom-pom with faux-mink trim at the base. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.",
       noteSizing:"<b>Sizing &amp; custom orders</b>　Please double-check your size before ordering. If you are unsure about sizing, or would like a custom piece, message us first on Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\">@Aureole_official</a>.",
       contactLabel:"Contact",
@@ -863,6 +881,17 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       goCheckout:"Proceed to Checkout (Demo)",
       shipLegend:"Shipping Details",
       fName:"Name", fPhone:"Mobile", fAddress:"Delivery Address", fNote:"Note (optional)",
+      fCountry:"Country / Region", fPostal:"Postal Code / ZIP", phPostal:"e.g. 10001",
+      errCountry:"Please select your country / region", errPostal:"Please enter your postal code / ZIP (5 digits for the USA)",
+      selectCountry:"Select country / region", otherCountry:"Other country / region",
+      zoneTw:"Taiwan", zoneAsia:"Asia", zoneEurope:"Europe", zoneUsca:"United States & Canada", zoneOceania:"Oceania", zoneOther:"Other Regions",
+      shipSelectCountry:"Select country", shipUnavailable:"Not available",
+      shipPrompt:"Select your country / region and shipping will appear here.",
+      shipFirst:"First hat", shipAdditional:"Each additional hat",
+      taxNote:"Import duties and taxes, if any, are the responsibility of the recipient and are not included in the shipping fee.",
+      blockedTitle:"Shipping unavailable to this destination",
+      blockedFur:"Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Please contact us on Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\">@Aureole_official</a> for a faux-fur alternative.",
+      toastBlocked:"We cannot ship natural-fur styles to this destination — please see the note above",
       phName:"Your name", phAddress:"No. 1, Section 1, Road, Taipei", phNote:"e.g. Please leave at the front desk",
       errName:"Please enter your name", errPhone:"Please enter a mobile number (at least 9 digits)",
       errEmail:"Please enter a valid email", errAddress:"Please enter your delivery address",
@@ -929,12 +958,12 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       sizeCustom:"<b>頭圍 59 公分以上</b>　歡迎私訊 Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\">@Aureole_official</a> 訂製專屬尺寸。",
       orderTitle:"03 — 訂購步驟",
       step1:"<b>01 — 挑選</b>　選擇款式，按「加入購物袋」後再選尺寸（S 54／M 56／L 58 公分），可在購物袋調整數量。",
-      step2:"<b>02 — 填寫</b>　姓名、電話、Email 與收件地址。",
+      step2:"<b>02 — 填寫</b>　姓名、電話、Email、國家與收件地址——選國家後運費自動跳出。",
       step3:"<b>03 — 付款（示範）</b>　使用測試卡號完成示範付款，不會真的扣款，請勿輸入真實卡號。",
       step4:"<b>04 — 接單手工製作</b>　訂單確認後手工製作約 14–21 天（不含運送時間），完成後寄出。示範訂單僅產生示範編號。",
       notesTitle:"04 — 下單注意事項",
       noteHandmade:"<b>手工製作</b>　每一頂皆為接單後手工製作，每頂略有差異，是手作獨有的質感。",
-      noteShipping:"<b>運費</b>　提供全球配送，運費由顧客負擔，於結帳時依配送地區計算。",
+      noteShipping:"<b>運費</b>　提供全球配送，運費由顧客負擔：台灣 NT$120、亞洲 NT$800、歐洲 NT$1,400、美國與加拿大 NT$1,400、大洋洲 NT$1,200、其他地區 NT$1,800；第二頂起每頂加 NT$400。結帳選國家後自動計算。進口關稅與稅費（如有）由收件人負擔。",
       noteFur:"<b>天然毛皮</b>　部分款式毛球為天然水貂毛，底部毛邊為仿水貂毛。基於各地法規限制，含天然毛皮之款式恕不配送至瑞士、以色列及美國加州；該地區顧客歡迎私訊洽詢仿毛替代版本。",
       noteSizing:"<b>尺寸與訂製</b>　下單前請再次確認尺寸；尺寸不合或有客製需求，請先私訊 Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\">@Aureole_official</a>。",
       contactLabel:"聯絡方式",
@@ -951,6 +980,17 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       goCheckout:"前往結帳（示範）",
       shipLegend:"收件資料",
       fName:"姓名", fPhone:"手機", fAddress:"收件地址", fNote:"備註（可不填）",
+      fCountry:"國家／地區", fPostal:"郵遞區號", phPostal:"例如：10001",
+      errCountry:"請選擇國家／地區", errPostal:"請填寫郵遞區號（美國請填 5 碼 ZIP）",
+      selectCountry:"請選擇國家／地區", otherCountry:"其他國家／地區",
+      zoneTw:"台灣", zoneAsia:"亞洲", zoneEurope:"歐洲", zoneUsca:"美國與加拿大", zoneOceania:"大洋洲", zoneOther:"其他地區",
+      shipSelectCountry:"選擇國家後計算", shipUnavailable:"無法配送",
+      shipPrompt:"選擇國家／地區後，運費會自動顯示在這裡。",
+      shipFirst:"第一頂", shipAdditional:"第二頂起每頂",
+      taxNote:"進口關稅與稅費（如有）由收件人負擔，未包含於運費中。",
+      blockedTitle:"此地區無法配送",
+      blockedFur:"基於各地法規限制，含天然毛皮之款式恕不配送至瑞士、以色列及美國加州；該地區顧客歡迎私訊 Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\">@Aureole_official</a> 洽詢仿毛替代版本。",
+      toastBlocked:"此地區無法配送含天然毛皮之款式，請看上方說明",
       phName:"王小慧", phAddress:"台北市○○區○○路 1 號", phNote:"例如：請放在管理室",
       errName:"請填寫姓名", errPhone:"請填寫手機（至少 9 碼數字）",
       errEmail:"請填寫正確的 Email", errAddress:"請填寫收件地址",
@@ -1024,16 +1064,124 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     if(Object.keys(cart).length) store.set("localStorage", CART_KEY, cart);
     else store.remove("localStorage", CART_KEY);
   }
+  /* zone shipping — base fee covers the first hat, each additional hat
+     adds NT$400. Switzerland, Israel and California (ZIP 90000-96199)
+     are blocked for natural-fur styles. */
+  var ZONE_FEES = { tw:120, asia:800, europe:1400, usca:1400, oceania:1200, other:1800 };
+  var ADDITIONAL_FEE = 400;
+  var COUNTRIES = [
+    ["TW","tw","Taiwan","台灣"],
+    ["CN","asia","China","中國"],["HK","asia","Hong Kong","香港"],["MO","asia","Macau","澳門"],
+    ["JP","asia","Japan","日本"],["KR","asia","South Korea","韓國"],["SG","asia","Singapore","新加坡"],
+    ["MY","asia","Malaysia","馬來西亞"],["TH","asia","Thailand","泰國"],["VN","asia","Vietnam","越南"],
+    ["PH","asia","Philippines","菲律賓"],["ID","asia","Indonesia","印尼"],["BN","asia","Brunei","汶萊"],
+    ["KH","asia","Cambodia","柬埔寨"],["LA","asia","Laos","寮國"],["MM","asia","Myanmar","緬甸"],
+    ["IN","asia","India","印度"],["NP","asia","Nepal","尼泊爾"],["LK","asia","Sri Lanka","斯里蘭卡"],
+    ["BD","asia","Bangladesh","孟加拉"],["PK","asia","Pakistan","巴基斯坦"],["MN","asia","Mongolia","蒙古"],
+    ["IL","asia","Israel","以色列"],
+    ["GB","europe","United Kingdom","英國"],["FR","europe","France","法國"],["DE","europe","Germany","德國"],
+    ["IT","europe","Italy","義大利"],["ES","europe","Spain","西班牙"],["NL","europe","Netherlands","荷蘭"],
+    ["BE","europe","Belgium","比利時"],["LU","europe","Luxembourg","盧森堡"],["AT","europe","Austria","奧地利"],
+    ["CH","europe","Switzerland","瑞士"],["IE","europe","Ireland","愛爾蘭"],["PT","europe","Portugal","葡萄牙"],
+    ["DK","europe","Denmark","丹麥"],["SE","europe","Sweden","瑞典"],["NO","europe","Norway","挪威"],
+    ["FI","europe","Finland","芬蘭"],["IS","europe","Iceland","冰島"],["PL","europe","Poland","波蘭"],
+    ["CZ","europe","Czechia","捷克"],["SK","europe","Slovakia","斯洛伐克"],["HU","europe","Hungary","匈牙利"],
+    ["GR","europe","Greece","希臘"],["RO","europe","Romania","羅馬尼亞"],["BG","europe","Bulgaria","保加利亞"],
+    ["HR","europe","Croatia","克羅埃西亞"],["SI","europe","Slovenia","斯洛維尼亞"],["EE","europe","Estonia","愛沙尼亞"],
+    ["LV","europe","Latvia","拉脫維亞"],["LT","europe","Lithuania","立陶宛"],["MT","europe","Malta","馬爾他"],
+    ["CY","europe","Cyprus","賽普勒斯"],["UA","europe","Ukraine","烏克蘭"],
+    ["US","usca","United States","美國"],["CA","usca","Canada","加拿大"],
+    ["AU","oceania","Australia","澳洲"],["NZ","oceania","New Zealand","紐西蘭"],
+    ["FJ","oceania","Fiji","斐濟"],["PG","oceania","Papua New Guinea","巴布亞紐幾內亞"],
+    ["MX","other","Mexico","墨西哥"],["BR","other","Brazil","巴西"],["AR","other","Argentina","阿根廷"],
+    ["CL","other","Chile","智利"],["CO","other","Colombia","哥倫比亞"],["PE","other","Peru","秘魯"],
+    ["ZA","other","South Africa","南非"],["EG","other","Egypt","埃及"],["TR","other","Turkey","土耳其"],
+    ["AE","other","United Arab Emirates","阿拉伯聯合大公國"],["SA","other","Saudi Arabia","沙烏地阿拉伯"],
+    ["QA","other","Qatar","卡達"],["KW","other","Kuwait","科威特"],["RU","other","Russia","俄羅斯"],
+    ["XX","other","",""]
+  ];
+  var countryByCode = {};
+  COUNTRIES.forEach(function(c){ countryByCode[c[0]] = { code:c[0], zone:c[1], en:c[2], zh:c[3] }; });
+  var NO_POSTAL = { HK:1, MO:1, AE:1, QA:1, FJ:1 };
+  function countryName(c){ return c.code === "XX" ? T("otherCountry") : c[lang]; }
+  function zoneLabel(zone){ return T("zone" + zone.charAt(0).toUpperCase() + zone.slice(1)); }
+  function shippingState(count){
+    var sel = document.getElementById("countrySelect");
+    var postalEl = document.querySelector('#stepInfo [name="postal"]');
+    var code = sel ? sel.value : "";
+    var postal = postalEl ? postalEl.value.trim() : "";
+    if(!code || !countryByCode[code]) return { country:null, fee:null, blocked:false, postal:postal };
+    var c = countryByCode[code];
+    var zip5 = parseInt((postal.replace(/\D/g,"") + "00000").slice(0,5), 10);
+    var blocked = c.code === "CH" || c.code === "IL" ||
+      (c.code === "US" && /^\d{5}/.test(postal.replace(/\s/g,"")) && zip5 >= 90000 && zip5 <= 96199);
+    var fee = blocked ? null : ZONE_FEES[c.zone] + Math.max(0, count - 1) * ADDITIONAL_FEE;
+    return { country:c, zone:c.zone, fee:fee, blocked:blocked, postal:postal };
+  }
+  function esc(v){ return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
   var cartCount = document.getElementById("cartCount"), cartBody = document.getElementById("cartBody"), cartFoot = document.getElementById("cartFoot");
   function cartParts(key){ var i = key.lastIndexOf("__"); return { id:key.slice(0,i), size:key.slice(i+2) }; }
   function totals(){ var sub=0,count=0; Object.keys(cart).forEach(function(key){ sub+=byId[cartParts(key).id].price*cart[key]; count+=cart[key]; }); return {sub:sub,grand:sub,count:count}; }
   function summaryHTML(){
     var t=totals();
+    var ship = shippingState(t.count);
     var items = Object.keys(cart).map(function(key){
       var part = cartParts(key), p = byId[part.id];
       return '<div class="sum-row"><span>'+p.name[lang]+' — '+sizeLabel(part.size)+' × '+cart[key]+'</span><span>'+NT(p.price*cart[key])+'</span></div>';
     }).join("");
-    return items + '<div class="sum-row"><span>'+T("subtotal")+'</span><span>'+NT(t.sub)+'</span></div><div class="sum-row"><span>'+T("shipping")+'</span><span>'+T("shipCalc")+'</span></div><div class="sum-row grand"><span>'+T("total")+'</span><span>'+NT(t.grand)+'</span></div>';
+    var shipText = ship.blocked ? T("shipUnavailable")
+      : (ship.fee !== null ? NT(ship.fee) : T("shipSelectCountry"));
+    var grandText = ship.fee !== null ? NT(t.sub + ship.fee) : NT(t.sub) + " + " + T("shipping");
+    return items + '<div class="sum-row"><span>'+T("subtotal")+'</span><span>'+NT(t.sub)+'</span></div><div class="sum-row"><span>'+T("shipping")+(ship.country && !ship.blocked ? ' · '+esc(countryName(ship.country)) : '')+'</span><span>'+shipText+'</span></div><div class="sum-row grand"><span>'+T("total")+'</span><span>'+grandText+'</span></div>';
+  }
+  function renderShipBox(){
+    var box = document.getElementById("shipBox");
+    if(!box) return;
+    var t = totals(), ship = shippingState(t.count);
+    var nextBtn = document.getElementById("nextPayBtn");
+    if(nextBtn) nextBtn.disabled = ship.blocked;
+    if(!ship.country){
+      box.className = "ship-box";
+      box.innerHTML = '<span class="ship-zone">'+T("shipping")+'</span><p>'+T("shipPrompt")+'</p><p>'+T("taxNote")+'</p>';
+      return;
+    }
+    if(ship.blocked){
+      box.className = "ship-box blocked";
+      box.innerHTML = '<span class="ship-zone">'+T("blockedTitle")+' · '+esc(countryName(ship.country))+'</span><p>'+T("blockedFur")+'</p>';
+      return;
+    }
+    box.className = "ship-box";
+    var breakdown = T("shipFirst") + " " + NT(ZONE_FEES[ship.zone]);
+    if(t.count > 1) breakdown += " + " + T("shipAdditional") + " " + NT(ADDITIONAL_FEE) + " × " + (t.count - 1);
+    box.innerHTML = '<div class="sum-row"><span class="ship-zone">'+T("shipping")+' · '+zoneLabel(ship.zone)+' · '+esc(countryName(ship.country))+'</span><span class="ship-fee">'+NT(ship.fee)+'</span></div>'
+      + '<p>'+breakdown+'</p><p>'+T("taxNote")+'</p>';
+  }
+  function renderCheckoutSummaries(){
+    document.getElementById("orderMini").innerHTML = summaryHTML();
+    document.getElementById("orderMini2").innerHTML = summaryHTML();
+    renderShipBox();
+  }
+  function buildCountryOptions(){
+    var sel = document.getElementById("countrySelect");
+    if(!sel) return;
+    var current = sel.value;
+    sel.innerHTML = "";
+    var ph = document.createElement("option");
+    ph.value = ""; ph.textContent = T("selectCountry");
+    sel.appendChild(ph);
+    ["tw","asia","europe","usca","oceania","other"].forEach(function(zone){
+      var group = document.createElement("optgroup");
+      group.label = zoneLabel(zone);
+      COUNTRIES.filter(function(c){ return c[1] === zone; }).forEach(function(c){
+        var o = document.createElement("option");
+        o.value = c[0];
+        o.textContent = c[0] === "XX" ? T("otherCountry") : (lang === "zh" ? c[3] : c[2]);
+        group.appendChild(o);
+      });
+      sel.appendChild(group);
+    });
+    sel.value = current;
   }
   function renderCart(){
     saveCart(); /* every bag change (add / quantity / remove / checkout) is kept for the next refresh */
@@ -1171,12 +1319,16 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   }
   function openCheckout(){
     if(!Object.keys(cart).length){ showToast(T("toastEmptyBag")); return; }
-    document.getElementById("orderMini").innerHTML = summaryHTML();
-    document.getElementById("orderMini2").innerHTML = summaryHTML();
+    renderCheckoutSummaries();
     closeDrawer(); modal.classList.add("open"); showStep(1);
   }
   function closeCheckout(){ modal.classList.remove("open"); }
   document.getElementById("goCheckout").addEventListener("click", openCheckout);
+  document.getElementById("countrySelect").addEventListener("change", function(){
+    markInvalid(document.getElementById("countrySelect"), false);
+    renderCheckoutSummaries();
+  });
+  stepInfo.elements.postal.addEventListener("input", renderCheckoutSummaries);
   document.getElementById("closeCheckout").addEventListener("click", closeCheckout);
   document.getElementById("backToCart").addEventListener("click", function(){ closeCheckout(); openDrawer(); });
   document.getElementById("backToInfo").addEventListener("click", function(){ showStep(1); });
@@ -1187,12 +1339,22 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   stepInfo.addEventListener("submit", function(e){
     e.preventDefault(); var f = stepInfo.elements, ok = true;
     buyer.name = f.name.value.trim(); buyer.phone = f.phone.value.trim(); buyer.email = f.email.value.trim(); buyer.address = f.address.value.trim(); buyer.note = f.note.value.trim();
+    buyer.country = f.country.value; buyer.postal = f.postal.value.trim();
+    var ship = shippingState(totals().count);
     ok = markInvalid(f.name, !buyer.name) && ok;
     ok = markInvalid(f.phone, buyer.phone.replace(/\D/g,"").length < 9) && ok;
     ok = markInvalid(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email)) && ok;
+    ok = markInvalid(f.country, !buyer.country) && ok;
+    var postalBad = buyer.country === "US"
+      ? !/^\d{5}(-\d{4})?$/.test(buyer.postal.replace(/\s/g,""))
+      : (!NO_POSTAL[buyer.country] && buyer.postal.length < 3);
+    ok = markInvalid(f.postal, postalBad) && ok;
     ok = markInvalid(f.address, buyer.address.length < 6) && ok;
+    renderCheckoutSummaries();
+    if(ship.blocked){ showToast(T("toastBlocked")); return; }
     if(!ok){ showToast(T("toastFormBad")); return; }
-    document.getElementById("orderMini2").innerHTML = summaryHTML(); showStep(2);
+    buyer.shipFee = ship.fee; buyer.countryName = ship.country ? countryName(ship.country) : "";
+    renderCheckoutSummaries(); showStep(2);
   });
 
   var cardnum = stepCard.elements.cardnum, exp = stepCard.elements.exp, cvc = stepCard.elements.cvc;
@@ -1212,6 +1374,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     ok = markInvalid(f.cvc, f.cvc.value.replace(/\D/g,"").length < 3) && ok;
     ok = markInvalid(f.cardname, !f.cardname.value.trim()) && ok;
     if(!ok){ showToast(T("toastCardBad")); return; }
+    if(shippingState(totals().count).blocked){ showToast(T("toastBlocked")); showStep(1); return; }
     var btn = document.getElementById("payBtn"); btn.disabled = true;
     document.getElementById("paySpin").style.display = "inline-block";
     document.getElementById("payLabel").textContent = T("processing");
@@ -1219,7 +1382,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       btn.disabled = false; document.getElementById("paySpin").style.display = "none"; document.getElementById("payLabel").textContent = T("payLabel");
       var no = "AU-" + Math.floor(100000 + Math.random()*900000);
       document.getElementById("orderNo").textContent = T("orderNoLabel").replace("{no}", no);
-      document.getElementById("orderMini3").innerHTML = '<div class="sum-row"><span>'+T("recipient")+'</span><span>'+buyer.name+'</span></div><div class="sum-row"><span>'+T("shipTo")+'</span><span>'+buyer.address+'</span></div>' + summaryHTML();
+      var doneSummary = summaryHTML();
+      document.getElementById("orderMini3").innerHTML = '<div class="sum-row"><span>'+T("recipient")+'</span><span>'+esc(buyer.name)+'</span></div><div class="sum-row"><span>'+T("shipTo")+'</span><span>'+esc([buyer.postal, buyer.address, buyer.countryName].filter(Boolean).join(", "))+'</span></div>' + doneSummary;
       cart = {}; renderCart(); showStep(3);
     }, 1400);
   });
@@ -1252,8 +1416,10 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     document.getElementById("closeCart").setAttribute("aria-label", T("closeWord"));
     document.getElementById("closeSize").setAttribute("aria-label", T("closeWord"));
     document.getElementById("closeCheckout").setAttribute("aria-label", T("closeWord"));
+    buildCountryOptions();
     renderProducts();
     renderCart();
+    renderCheckoutSummaries();
     if(sizeModal.classList.contains("open")) renderSizePicker();
     if(modal.classList.contains("open")) showStep(currentStep);
   }
