@@ -233,7 +233,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:#fff;z-index:120;padding:14px 26px;letter-spacing:.06em;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.scrim,.toast{transition:none}}
-#storyPage,#orderPage{display:none}body.story-open #storyPage,body.order-open #orderPage{display:block}body.story-open .hero,body.story-open .intro,body.story-open #shop,body.story-open #contact,body.story-open footer,body.order-open .hero,body.order-open .intro,body.order-open #shop,body.order-open footer{display:none}.back-home{display:inline-block;margin:28px 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:inherit;text-decoration:none}
+#storyPage,#orderPage,#contactPage{display:none}body.story-open #storyPage,body.order-open #orderPage,body.contact-open #contactPage{display:block}body.story-open .hero,body.story-open .intro,body.story-open #shop,body.story-open #contact,body.story-open footer,body.order-open .hero,body.order-open .intro,body.order-open #shop,body.order-open footer,body.contact-open .hero,body.contact-open .intro,body.contact-open #shop,body.contact-open footer{display:none}.back-home{display:inline-block;margin:28px 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
@@ -247,6 +247,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       <a href="#shop" class="nav-sub" data-i18n="navSeries1">Series 01 · Taiwan Culture</a>
       <a href="#story" data-i18n="navStory">Story</a>
       <a href="#contact" data-i18n="navContact">Ordering</a>
+      <a href="#contactus" data-i18n="navContactUs">Contact</a>
     </nav>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" id="langEn" class="active">EN</button>
@@ -273,9 +274,6 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
           <a class="text-link" href="#shop"><span data-i18n="ctaExplore">Explore Collection</span><span aria-hidden="true">→</span></a>
           <a class="text-link" href="#story"><span data-i18n="ctaStory">Our Story</span><span aria-hidden="true">→</span></a>
         </div>
-      </div>
-      <div class="hero-panel" aria-hidden="true">
-        <span class="hp-ed" data-i18n-html="heroPanel">Taiwan Culture Collection<br>In Sampling</span>
       </div>
     </div>
   </div>
@@ -379,6 +377,14 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   </section>
   <div class="wrap"><a class="back-home" href="#top" data-i18n="backHome">← Back to Home</a></div>
   </div>
+  <div id="contactPage">
+  <div class="wrap"><a class="back-home" href="#top" data-i18n="backHome">← Back to Home</a></div>
+  <section style="padding:76px 0 90px"><div class="wrap">
+    <div class="sec-top" style="margin-bottom:44px"><h2 data-i18n="navContactUs">Contact</h2></div>
+    <p class="note" style="font-size:1rem;line-height:2.2">Instagram<br><a href="https://www.instagram.com/Aureole_official" target="_blank" rel="noopener" style="color:inherit">@Aureole_official</a></p>
+    <p class="note" style="font-size:1rem;line-height:2.2;margin-top:28px">Email<br><a href="mailto:wangaureole@gmail.com" style="color:inherit">wangaureole@gmail.com</a></p>
+  </div></section>
+  </div>
 </main>
 
 <footer>
@@ -475,7 +481,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     en: {
       topbar:"Worldwide Delivery",
       mastTag:"Wearable Art & Headwear · Taipei, Taiwan",
-      backHome:"← Back to Home", navCollection:"New Arrivals", navSeries1:"Series 01 · Taiwan Culture", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Ordering",
+      backHome:"← Back to Home", navCollection:"New Arrivals", navSeries1:"Series 01 · Taiwan Culture", navContactUs:"Contact", sizeHow:"How to measure your head", cancelBtn:"Cancel", selectSize:"Select Size", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Ordering",
       bag:"Bag", bagTitle:"Shopping Bag",
       heroTitle:"“Unexpected forms,<br>made wearable.”",
       heroText:"Everyday silhouettes, reshaped into wearable contemporary art. Auréole crafts headwear with restrained lines and structural tailoring, framing the unique aura everyone is born with.",
@@ -545,7 +551,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     zh: {
       topbar:"全球配送",
       mastTag:"可穿戴藝術與帽飾 · 台北，台灣",
-      backHome:"← 返回首頁", navCollection:"最新商品", navSeries1:"第一系列・台灣文化", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"訂購流程",
+      backHome:"← 返回首頁", navCollection:"最新商品", navSeries1:"第一系列・台灣文化", navContactUs:"與我聯繫", sizeHow:"如何量頭圍", cancelBtn:"取消", selectSize:"選擇尺寸", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"訂購流程",
       bag:"購物袋", bagTitle:"購物袋",
       heroTitle:"「意想不到的形，<br>化為可穿戴的藝術。」",
       heroText:"將日常輪廓重塑為可穿戴的當代藝術。Auréole 以克制的線條與結構剪裁打造帽款，襯托每個人與生俱來的獨特光暈。",
@@ -637,9 +643,6 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
         + '<div class="card-meta"><div class="meta-row"><h3>'+p.name[lang]+'</h3>'
         + '<span class="meta-price">'+NT(p.price)+'<small>'+T("priceNote")+'</small></span></div>'
         + '<p class="desc">'+p.desc[lang]+'</p>'
-        + '<div class="size-row" role="group" aria-label="Size">'
-        + ['S 54','M 56','L 58'].map(function(s){ return '<button type="button" class="size-btn'+(s==='M 56'?' active':'')+'" data-size="'+s+'">'+s+'</button>'; }).join('')
-        + '</div>'
         + '<button class="add-btn" data-add="'+p.id+'">'+T("addBtn")+'</button></div>';
       grid.appendChild(card);
     });
@@ -648,7 +651,9 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   var toast = document.getElementById("toast"), toastTimer = null;
   function showToast(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400); }
 
-  var cart = {};
+  var cart = {}; var pendingAdd = null;
+  document.getElementById("sizeCancel").addEventListener("click", function(){ document.getElementById("sizeModal").hidden=true; pendingAdd=null; });
+  document.getElementById("sizeGuideLink").addEventListener("click", function(){ document.getElementById("sizeModal").hidden=true; });
   var cartCount = document.getElementById("cartCount"), cartBody = document.getElementById("cartBody"), cartFoot = document.getElementById("cartFoot");
   var FREE_SHIP = 3000, SHIP = 120;
   function totals(){ var sub=0,count=0; Object.keys(cart).forEach(function(k){ var id=k.split("|")[0]; sub+=byId[id].price*cart[k]; count+=cart[k]; }); var ship = sub===0?0:SHIP; return {sub:sub,ship:ship,grand:sub+ship,count:count}; }
@@ -676,10 +681,10 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   }
 
   document.addEventListener("click", function(e){
-    var sz = e.target.closest("[data-size]");
-    if(sz){ sz.parentElement.querySelectorAll(".size-btn").forEach(function(b){ b.classList.remove("active"); }); sz.classList.add("active"); return; }
     var add = e.target.closest("[data-add]");
-    if(add){ var pid = add.getAttribute("data-add"); var sel = add.closest(".card-meta").querySelector(".size-btn.active"); var id = pid+"|"+(sel?sel.getAttribute("data-size"):"M 56"); cart[id]=(cart[id]||0)+1; renderCart(); add.classList.add("added"); var old=add.textContent; add.textContent=T("addedBtn"); setTimeout(function(){ add.classList.remove("added"); add.textContent=old; },1300); showToast(T("toastAdded").replace("{name}", byId[pid].name[lang]+" "+id.split("|")[1])); return; }
+    if(add){ pendingAdd = add.getAttribute("data-add"); document.getElementById("sizeTitle").textContent = T("selectSize"); document.getElementById("sizeName").textContent = byId[pendingAdd].name[lang]; var m=document.getElementById("sizeModal"); m.hidden=false; return; }
+    var pick = e.target.closest("[data-pick]");
+    if(pick && pendingAdd){ var id = pendingAdd+"|"+pick.getAttribute("data-pick"); cart[id]=(cart[id]||0)+1; renderCart(); document.getElementById("sizeModal").hidden=true; showToast(T("toastAdded").replace("{name}", byId[pendingAdd].name[lang]+" "+pick.getAttribute("data-pick"))); pendingAdd=null; return; }
     var inc = e.target.closest("[data-inc]"); if(inc){ cart[inc.getAttribute("data-inc")]++; renderCart(); return; }
     var dec = e.target.closest("[data-dec]"); if(dec){ var d=dec.getAttribute("data-dec"); cart[d]--; if(cart[d]<=0) delete cart[d]; renderCart(); return; }
     var rem = e.target.closest("[data-remove]"); if(rem){ delete cart[rem.getAttribute("data-remove")]; renderCart(); return; }
@@ -819,9 +824,11 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 </script>
 <script>
 (function(){
-  function openStory(e){ if(e) e.preventDefault(); document.body.classList.remove("order-open"); document.body.classList.add("story-open"); window.scrollTo(0,0); }
-  function openOrder(e){ if(e) e.preventDefault(); document.body.classList.remove("story-open"); document.body.classList.add("order-open"); window.scrollTo(0,0); }
-  function closeStory(){ document.body.classList.remove("story-open"); document.body.classList.remove("order-open"); }
+  function openStory(e){ if(e) e.preventDefault(); document.body.classList.remove("order-open"); document.body.classList.remove("contact-open"); document.body.classList.add("story-open"); window.scrollTo(0,0); }
+  function openOrder(e){ if(e) e.preventDefault(); document.body.classList.remove("story-open"); document.body.classList.remove("contact-open"); document.body.classList.add("order-open"); window.scrollTo(0,0); }
+  function closeStory(){ document.body.classList.remove("story-open"); document.body.classList.remove("order-open"); document.body.classList.remove("contact-open"); }
+  function openContact(e){ if(e) e.preventDefault(); closeStory(); document.body.classList.add("contact-open"); window.scrollTo(0,0); }
+  document.querySelectorAll('a[href="#contactus"]').forEach(function(a){ a.addEventListener("click", openContact); });
   document.querySelectorAll('a[href="#story"],a[href="#philosophy"]').forEach(function(a){ a.addEventListener("click", openStory); });
   document.querySelectorAll('a[href="#contact"]').forEach(function(a){ a.addEventListener("click", openOrder); });
   document.querySelectorAll('a[href="#top"],a[href="#shop"]').forEach(function(a){ a.addEventListener("click", closeStory); });
@@ -835,5 +842,18 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   links.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ links.classList.remove("open"); btn.textContent="☰"; btn.setAttribute("aria-expanded","false"); }); });
 })();
 </script>
+<div id="sizeModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;display:flex;align-items:center;justify-content:center">
+  <div style="background:#fff;color:#111;padding:36px 32px;max-width:420px;width:calc(100% - 40px);text-align:center">
+    <h3 id="sizeTitle" style="font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin:0 0 8px">Select Size</h3>
+    <p id="sizeName" style="margin:0 0 22px;color:#666"></p>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="size-btn pick-size" data-pick="S 54">S 54</button>
+      <button type="button" class="size-btn pick-size" data-pick="M 56">M 56</button>
+      <button type="button" class="size-btn pick-size" data-pick="L 58">L 58</button>
+    </div>
+    <p style="margin:20px 0 0"><a href="#contact" id="sizeGuideLink" style="color:#111" data-i18n="sizeHow">How to measure your head</a></p>
+    <button type="button" id="sizeCancel" style="margin-top:18px;background:none;border:none;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;cursor:pointer" data-i18n="cancelBtn">Cancel</button>
+  </div>
+</div>
 </body>
 </html>
