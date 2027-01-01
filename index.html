@@ -60,9 +60,13 @@ a{color:var(--ink)}
 .bag-btn{border:none;background:transparent;padding:14px 2px 14px 14px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:#fff}
 .bag-count{font-size:.68rem;letter-spacing:0}
 .bag-count::before{content:"("}.bag-count::after{content:")"}
+.menu-btn{display:none;border:none;background:transparent;color:inherit;font-size:1.1rem;padding:10px 4px 10px 14px;min-height:44px;cursor:pointer}
 @media(max-width:760px){
+  .menu-btn{display:inline-flex;align-items:center}
   .nav-brand{margin-right:auto}
-  .nav-links{order:3;width:100%}
+  .nav-links{display:none;order:3;width:100%;flex-direction:column;padding:8px 0 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 0;font-size:.8rem}
   .nav-links a{padding:10px 16px 12px 0;font-size:.62rem;letter-spacing:.14em}
   .lang-toggle{margin-left:0}
 }
@@ -236,7 +240,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 <body>
 
 <header class="nav" id="siteNav">
-  <div class="topbar" data-i18n="topbar">Complimentary Shipping on Orders Over NT$ 3,000 · Worldwide Delivery Available</div>
+  <div class="topbar" data-i18n="topbar">Worldwide Delivery · Shipping Calculated at Checkout</div>
   <div class="wrap nav-in">
     <a class="nav-brand" href="#top">AURÉOLE</a>
     <nav class="nav-links" aria-label="Main navigation">
@@ -250,6 +254,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       <span class="sep" aria-hidden="true">|</span>
       <button type="button" id="langZh">中文</button>
     </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
     <button class="bag-btn" id="openCart" aria-haspopup="dialog"><span data-i18n="bag">Bag</span> <span class="bag-count" id="cartCount">0</span></button>
   </div>
 </header>
@@ -352,7 +357,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       <div class="guide-grid">
         <div class="panel">
           <h3 data-i18n="shipTitle">Shipping &amp; Returns</h3>
-          <p class="note" data-i18n="shipNote">Shipping &amp; Returns: complimentary shipping on orders over NT$3,000, with worldwide delivery available. Final shipping and returns policies will be announced at launch.</p>
+          <p class="note" data-i18n="shipNote">Shipping &amp; Returns: worldwide delivery available; shipping is paid by the customer and calculated at checkout by destination. Final shipping and returns policies will be announced at launch.</p>
         </div>
         <div class="panel">
           <h3 data-i18n="orderTitle">How to Order (Demo)</h3>
@@ -461,7 +466,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 
   var I18N = {
     en: {
-      topbar:"Complimentary Shipping on Orders Over NT$ 3,000 · Worldwide Delivery Available",
+      topbar:"Worldwide Delivery · Shipping Calculated at Checkout",
       mastTag:"Wearable Art & Headwear · Taipei, Taiwan",
       backHome:"← Back to Home", navCollection:"Collection", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Contact",
       bag:"Bag", bagTitle:"Shopping Bag",
@@ -488,7 +493,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       philo3:"Each piece is designed to be worn—celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.",
       guideKicker:"Guide & Contact", guideTitle:"Ordering & Contact",
       shipTitle:"Shipping & Returns", sizeF:"Size F · One Size",
-      shipNote:"Shipping & Returns: complimentary shipping on orders over NT$3,000, with worldwide delivery available. Final shipping and returns policies will be announced at launch.",
+      shipNote:"Shipping & Returns: worldwide delivery available; shipping is paid by the customer and calculated at checkout by destination. Final shipping and returns policies will be announced at launch.",
       orderTitle:"How to Order (Demo)",
       step1:"<b>01 — Select</b>　Add your favourite pieces to your bag and adjust the quantities.",
       step2:"<b>02 — Details</b>　Enter your name, phone, email and delivery address.",
@@ -520,8 +525,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       priceNote:"Projected Price", addBtn:"Add to Bag", addedBtn:"Added ✓",
       perPiece:" / piece", remove:"Remove", freeShipWord:"Free",
       emptyTitle:"Your bag is empty.", emptyBtn:"View Series 01",
-      shipHintFree:"Free shipping unlocked (orders over NT$3,000) — shipping NT$0",
-      shipHintMore:"Add {amt} more for free shipping",
+      shipHintFree:"Shipping is calculated at checkout by destination",
+      shipHintMore:"Shipping is calculated at checkout by destination",
       toastAdded:"{name} added to your bag",
       toastEmptyBag:"Your bag is empty — pick a hat first",
       toastFormBad:"Some details are still missing — please check again",
@@ -531,7 +536,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       decLabel:"Decrease quantity", incLabel:"Increase quantity"
     },
     zh: {
-      topbar:"訂單滿 NT$ 3,000 免運 · 提供全球配送",
+      topbar:"全球配送 · 運費於結帳時計算",
       mastTag:"可穿戴藝術與帽飾 · 台北，台灣",
       backHome:"← 返回首頁", navCollection:"商品系列", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"聯絡我們",
       bag:"購物袋", bagTitle:"購物袋",
@@ -558,7 +563,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       philo3:"每一件作品都為配戴而設計——致敬每一個早已擁有光環、獨自發光，且無可取代的藝術品般的生命。",
       guideKicker:"購買指南與聯絡", guideTitle:"訂購與聯絡",
       shipTitle:"運送與退換貨", sizeF:"F 號 · 均一尺寸",
-      shipNote:"運送與退換貨：訂單滿 NT$3,000 免運，提供全球配送。正式出貨與退換貨政策將於開賣時公布。",
+      shipNote:"運送與退換貨：提供全球配送，運費由顧客負擔，於結帳時依配送地區計算。正式出貨與退換貨政策將於開賣時公布。",
       orderTitle:"訂購流程（示範）",
       step1:"<b>01 — 挑選</b>　把喜歡的款式加入購物袋，可調整數量。",
       step2:"<b>02 — 填寫</b>　姓名、電話、Email 與收件地址。",
@@ -590,8 +595,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       priceNote:"預計售價", addBtn:"加入購物袋", addedBtn:"已加入 ✓",
       perPiece:" / 頂", remove:"移除", freeShipWord:"免運",
       emptyTitle:"購物袋還是空的。", emptyBtn:"看第一系列",
-      shipHintFree:"已達免運門檻（滿 NT$3,000），運費 NT$0",
-      shipHintMore:"再買 {amt} 即享免運",
+      shipHintFree:"運費於結帳時依配送地區計算",
+      shipHintMore:"運費於結帳時依配送地區計算",
       toastAdded:"{name} 已加入購物袋",
       toastEmptyBag:"購物袋是空的，先挑一頂帽子吧",
       toastFormBad:"有些資料還沒填好，再檢查一下喔",
@@ -636,8 +641,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   var cart = {};
   var cartCount = document.getElementById("cartCount"), cartBody = document.getElementById("cartBody"), cartFoot = document.getElementById("cartFoot");
   var FREE_SHIP = 3000, SHIP = 120;
-  function totals(){ var sub=0,count=0; Object.keys(cart).forEach(function(id){ sub+=byId[id].price*cart[id]; count+=cart[id]; }); var ship = sub===0?0:(sub>=FREE_SHIP?0:SHIP); return {sub:sub,ship:ship,grand:sub+ship,count:count}; }
-  function summaryHTML(){ var t=totals(); return '<div class="sum-row"><span>'+T("subtotal")+'</span><span>'+NT(t.sub)+'</span></div><div class="sum-row"><span>'+T("shipping")+'</span><span>'+(t.ship===0&&t.sub>0?T("freeShipWord"):NT(t.ship))+'</span></div><div class="sum-row grand"><span>'+T("total")+'</span><span>'+NT(t.grand)+'</span></div>'; }
+  function totals(){ var sub=0,count=0; Object.keys(cart).forEach(function(id){ sub+=byId[id].price*cart[id]; count+=cart[id]; }); var ship = sub===0?0:SHIP; return {sub:sub,ship:ship,grand:sub+ship,count:count}; }
+  function summaryHTML(){ var t=totals(); return '<div class="sum-row"><span>'+T("subtotal")+'</span><span>'+NT(t.sub)+'</span></div><div class="sum-row"><span>'+T("shipping")+'</span><span>'+NT(t.ship)+'</span></div><div class="sum-row grand"><span>'+T("total")+'</span><span>'+NT(t.grand)+'</span></div>'; }
   function renderCart(){
     var t = totals(); cartCount.textContent = t.count;
     var ids = Object.keys(cart);
@@ -655,7 +660,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     });
     cartFoot.hidden = false;
     document.getElementById("subTotal").textContent = NT(t.sub);
-    document.getElementById("shipFee").textContent = t.ship===0 ? T("freeShipWord") : NT(t.ship);
+    document.getElementById("shipFee").textContent = NT(t.ship);
     document.getElementById("grandTotal").textContent = NT(t.grand);
     document.getElementById("shipHint").textContent = t.ship===0 ? T("shipHintFree") : T("shipHintMore").replace("{amt}", NT(FREE_SHIP - t.sub));
   }
@@ -806,6 +811,14 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   function closeStory(){ document.body.classList.remove("story-open"); }
   document.querySelectorAll('a[href="#story"],a[href="#philosophy"]').forEach(function(a){ a.addEventListener("click", openStory); });
   document.querySelectorAll('a[href="#top"],a[href="#shop"],a[href="#contact"]').forEach(function(a){ a.addEventListener("click", closeStory); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("menuBtn"), links=document.querySelector(".nav-links");
+  if(!btn||!links) return;
+  btn.addEventListener("click",function(){ var open=links.classList.toggle("open"); btn.setAttribute("aria-expanded",open?"true":"false"); btn.textContent=open?"✕":"☰"; });
+  links.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ links.classList.remove("open"); btn.textContent="☰"; btn.setAttribute("aria-expanded","false"); }); });
 })();
 </script>
 </body>
