@@ -40,14 +40,14 @@ a{color:var(--ink)}
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;background:transparent;color:#fff;transition:background .3s,color .3s}
 .nav a{color:inherit}
 .nav :focus-visible{outline-color:#fff}
-.nav.scrolled{background:#ffffff;color:var(--ink);border-bottom:1px solid var(--line)}
+.nav.scrolled,.nav.menu-open{background:#ffffff;color:var(--ink);border-bottom:1px solid var(--line)}
 .nav.scrolled .topbar{display:none}
 .nav.scrolled :focus-visible{outline-color:var(--ink)}
 .nav.scrolled .topbar{color:var(--ink);border-bottom-color:var(--line)}
-.nav.scrolled .lang-toggle button{color:var(--muted)}
-.nav.scrolled .lang-toggle button.active{color:var(--ink)}
+.nav.scrolled .lang-toggle button,.nav.menu-open .lang-toggle button{color:var(--muted)}
+.nav.scrolled .lang-toggle button.active,.nav.menu-open .lang-toggle button.active{color:var(--ink)}
 .nav.scrolled .lang-toggle .sep{color:var(--line)}
-.nav.scrolled .bag-btn{color:var(--ink)}
+.nav.scrolled .bag-btn,.nav.menu-open .bag-btn{color:var(--ink)}
 .nav-in{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .nav-brand{font-family:var(--serif);font-weight:600;font-size:1.35rem;letter-spacing:.02em;text-decoration:none;margin-right:26px;padding:8px 0}
 .nav-links{display:flex;gap:2px;flex-wrap:wrap}
@@ -848,8 +848,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 (function(){
   var btn=document.getElementById("menuBtn"), links=document.querySelector(".nav-links");
   if(!btn||!links) return;
-  btn.addEventListener("click",function(){ var open=links.classList.toggle("open"); btn.setAttribute("aria-expanded",open?"true":"false"); btn.textContent=open?"✕":"☰"; });
-  links.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ links.classList.remove("open"); btn.textContent="☰"; btn.setAttribute("aria-expanded","false"); }); });
+  btn.addEventListener("click",function(){ var open=links.classList.toggle("open"); document.querySelector(".nav").classList.toggle("menu-open",open); btn.setAttribute("aria-expanded",open?"true":"false"); btn.textContent=open?"✕":"☰"; });
+  links.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ links.classList.remove("open"); document.querySelector(".nav").classList.remove("menu-open"); btn.textContent="☰"; btn.setAttribute("aria-expanded","false"); }); });
 })();
 </script>
 </body>
