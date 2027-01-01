@@ -633,7 +633,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       var card = document.createElement("article");
       card.className = "card";
       card.innerHTML =
-        '<div class="card-art"><span class="ed">'+p.ed+'</span><span class="glyph" aria-hidden="true">'+p.glyph+'</span><span class="cat">'+p.cat[lang]+'</span></div>'
+        '<div class="card-art" aria-hidden="true"></div>'
         + '<div class="card-meta"><div class="meta-row"><h3>'+p.name[lang]+'</h3>'
         + '<span class="meta-price">'+NT(p.price)+'<small>'+T("priceNote")+'</small></span></div>'
         + '<p class="desc">'+p.desc[lang]+'</p>'
