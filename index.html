@@ -57,11 +57,21 @@
     try{ history.replaceState(null, "", canonical); }catch(e){}
   }
   document.documentElement.setAttribute("data-initial-view", view);
+  try{
+    var savedLang = JSON.parse(window.localStorage.getItem("aureole_lang_v1") || "null");
+    if(savedLang === "zh" || savedLang === "en") document.documentElement.lang = savedLang === "zh" ? "zh-Hant" : "en";
+  }catch(e){}
   window.scrollTo(0, 0);
 })();
 </script>
 <link rel="icon" href="data:," />
 <title>AURÉOLE | Wearable Art &amp; Headwear</title>
+<meta name="description" content="Auréole — wearable art and headwear from Taipei, Taiwan. Unexpected forms, made wearable. Each hat is handmade to order; worldwide delivery." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AURÉOLE" />
+<meta property="og:title" content="AURÉOLE | Wearable Art &amp; Headwear" />
+<meta property="og:description" content="Unexpected forms, made wearable. Handmade-to-order headwear from Taipei, Taiwan, with worldwide delivery." />
+<meta property="og:image" content="https://aureoletw.com/assets/cover-poster.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
@@ -333,6 +343,7 @@ section{padding:76px 0;scroll-margin-top:calc(var(--nav-h) + 16px)}
 .st-size{display:grid;grid-template-columns:1.35em 1fr;align-items:baseline;font-family:var(--serif);font-size:1.15rem;white-space:nowrap}
 .st-size small{font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;color:var(--muted)}
 .st-desc{color:var(--body);font-size:.9rem;line-height:1.6;text-align:left}
+.size-table + .steps li:first-child{border-top:none}
 .panel .steps a,.panel p.note a{text-underline-offset:3px}
 .sum-row span:first-child{min-width:0}
 .steps{list-style:none;margin:0;padding:0}
@@ -508,7 +519,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
         <span data-i18n="nextSeries">Coming Soon</span>
       </div>
       <p class="handmade-note" data-i18n="handmadeNote">Each Auréole hat is handmade to order. Please allow 14–21 days for crafting (shipping not included). Thank you for your patience — your hat is being finished stitch by stitch.</p>
-      <p class="shop-note fur-note" data-i18n="furNote">Select styles feature natural mink fur trim. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.</p>
+      <p class="shop-note fur-note" data-i18n="furNote">Select styles feature a natural mink fur pom-pom with faux-mink trim at the base. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.</p>
     </div>
   </section>
 
@@ -549,7 +560,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
         <div class="panel">
           <h3 data-i18n="orderTitle">03 — Ordering Steps</h3>
           <ol class="steps">
-            <li data-i18n-html="step1"><b>01 — Select</b>　Choose your style and size (S 54 / M 56 / L 58 cm), add it to your bag, and adjust the quantities.</li>
+            <li data-i18n-html="step1"><b>01 — Select</b>　Choose your style, tap Add to Bag, then select your size (S 54 / M 56 / L 58 cm) and adjust the quantities in your bag.</li>
             <li data-i18n-html="step2"><b>02 — Details</b>　Enter your name, phone, email and delivery address.</li>
             <li data-i18n-html="step3"><b>03 — Payment (Demo)</b>　Complete the demo payment with a test card. No real charge will be made — please do not enter a real card number.</li>
             <li data-i18n-html="step4"><b>04 — Handmade to Order</b>　Once confirmed, your hat is crafted by hand over 14–21 days (shipping not included) before dispatch. Demo orders generate a demo order number only.</li>
@@ -625,7 +636,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       <div class="philo-cols">
         <p data-i18n="philo1">Auréole believes that beauty exists in everything.</p>
         <p data-i18n="philo2">We look within the familiar to uncover overlooked beauty, transforming it into unexpected forms.</p>
-        <p data-i18n="philo3">Each piece is designed to be worn—celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.</p>
+        <p data-i18n="philo3">Each piece is designed to be worn — celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.</p>
       </div>
       <a class="back-link" href="#top"><span aria-hidden="true">←</span><span data-i18n="backHome">Back to Home</span></a>
     </div>
@@ -646,7 +657,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       </nav>
     </div>
     <div class="foot-base">
-      <span data-i18n="footRights">© 2026 Auréole. All Rights Reserved.</span>
+      <span data-i18n="footRights">© 2027 Auréole. All Rights Reserved.</span>
       <span data-i18n="footRegion">Taiwan &amp; Worldwide</span>
     </div>
   </div>
@@ -722,7 +733,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
             <label class="fl"><span data-i18n="fExp">Expiry (MM / YY)</span><input name="exp" inputmode="numeric" placeholder="12 / 28" maxlength="7"><span class="err" data-i18n="errExp">Please enter the expiry date</span></label>
             <label class="fl"><span data-i18n="fCvc">Security Code (CVC)</span><input name="cvc" inputmode="numeric" placeholder="123" maxlength="4"><span class="err" data-i18n="errCvc">Please enter the 3-digit security code</span></label>
           </div>
-          <div class="f-grid" style="margin-top:14px"><label class="fl"><span data-i18n="fCardName">Cardholder Name</span><input name="cardname" autocomplete="cc-name" placeholder="WANG ZHONG HUI"><span class="err" data-i18n="errCardName">Please enter the cardholder name</span></label></div>
+          <div class="f-grid" style="margin-top:14px"><label class="fl"><span data-i18n="fCardName">Cardholder Name</span><input name="cardname" autocomplete="cc-name" placeholder="YOUR NAME"><span class="err" data-i18n="errCardName">Please enter the cardholder name</span></label></div>
         </fieldset>
         <div class="order-mini" id="orderMini2"></div>
         <div class="sheet-actions"><button type="button" class="btn" id="backToInfo" data-i18n="backStep">Back</button><button type="submit" class="btn btn-dark" id="payBtn"><span class="spinner" id="paySpin"></span><span id="payLabel">Confirm Payment (Demo)</span></button></div>
@@ -777,17 +788,16 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     en: {
       topbar:"Worldwide Delivery",
       mastTag:"Wearable Art & Headwear · Taipei, Taiwan",
-      navCollection:"Collection", navNew:"New Arrivals", navSeries1:"Series 01 · Taiwan Culture", navStory:"Story", navContact:"Contact", navOrdering:"Ordering",
+      navNew:"New Arrivals", navSeries1:"Series 01 · Taiwan Culture", navStory:"Story", navContact:"Contact", navOrdering:"Ordering",
       bag:"Bag", bagTitle:"Shopping Bag",
       heroTitle:"“Unexpected forms,<br>made wearable.”",
       heroText:"Everyday silhouettes, reshaped into wearable contemporary art. Auréole crafts headwear with restrained lines and structural tailoring, framing the unique aura everyone is born with.",
       ctaExplore:"Explore Collection", ctaStory:"Our Story",
-      form1:"Buddha", form2:"Xiaolongbao", form3:"Lantern",
-      secKicker:"Curated Objects", secTitle:"The Collection",
+      secTitle:"The Collection",
       series1No:"Series 01", series1Title:"Taiwan Culture", series1Count:"3 Styles",
       nextSeriesNo:"Next Series", nextSeries:"Coming Soon",
       handmadeNote:"Each Auréole hat is handmade to order. Please allow 14–21 days for crafting (shipping not included). Thank you for your patience — your hat is being finished stitch by stitch.",
-      furNote:"Select styles feature natural mink fur trim. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.",
+      furNote:"Select styles feature a natural mink fur pom-pom with faux-mink trim at the base. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.",
       storyKicker:"Our Story",
       storyTitle:"<span class=\"story-line\">Things that were never hats,</span><span class=\"story-line\">worn on your head.</span>",
       storyLead:"A lantern hangs beneath the eaves, a xiaolongbao rests in its steamer, and there are so many everyday things besides. None of them was ever a hat.",
@@ -798,10 +808,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       philoKicker:"Brand Philosophy", philoTitle:"<span class=\"story-line\">“Unexpected forms,</span><span class=\"story-line\">made wearable.”</span>",
       philo1:"Auréole believes that beauty exists in everything.",
       philo2:"We look within the familiar to uncover overlooked beauty, transforming it into unexpected forms.",
-      philo3:"Each piece is designed to be worn—celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.",
-      guideKicker:"Ordering", guideTitle:"Ordering",
-      shipTitle:"Shipping & Returns",
-      shipNote:"Worldwide delivery available. Shipping is borne by the customer and calculated at checkout according to the delivery destination. Final shipping and returns policies will be announced at launch.",
+      philo3:"Each piece is designed to be worn — celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.",
+      guideTitle:"Ordering",
       sizeWord:"Size", sizeMeasureLink:"How to Measure",
       measureTitle:"01 — Measure Your Head",
       measure1:"<b>Use a soft tape</b>　Wrap it around your head just above your eyebrows (about 1–2 cm above), above your ears, and around the widest part at the back of your head.",
@@ -823,7 +831,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       notesTitle:"04 — Please Note",
       noteHandmade:"<b>Handmade</b>　Each hat is made to order by hand, so slight variations from piece to piece are part of its character.",
       noteShipping:"<b>Shipping</b>　Worldwide delivery is available. Shipping is borne by the customer and calculated at checkout according to the delivery destination.",
-      noteFur:"<b>Natural fur</b>　Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.",
+      noteFur:"<b>Natural fur</b>　Select styles feature a natural mink fur pom-pom with faux-mink trim at the base. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.",
       noteSizing:"<b>Sizing &amp; custom orders</b>　Please double-check your size before ordering. If you are unsure about sizing, or would like a custom piece, message us first on Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\">@Aureole_official</a>.",
       contactLabel:"Contact",
       contactTitle:"Contact",
@@ -834,7 +842,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       chooseSizeTitle:"Select Size",
       sizePickerNote:"Between sizes, choose the larger one. For 59 cm or above, message us on Instagram for a made-to-measure piece.",
       footShip:"Shipping & Returns",
-      footRights:"© 2026 Auréole. All Rights Reserved.", footRegion:"Taiwan & Worldwide",
+      footRights:"© 2027 Auréole. All Rights Reserved.", footRegion:"Taiwan & Worldwide",
       subtotal:"Subtotal", shipping:"Shipping", total:"Total",
       goCheckout:"Proceed to Checkout (Demo)",
       shipLegend:"Shipping Details",
@@ -854,8 +862,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       doneText:"Thank you for walking through Auréole's first checkout with us.<br>This order is a demo — <b>no payment has been charged and nothing will be shipped</b>.",
       doneClose:"Continue Shopping",
       ck1:"Checkout — Shipping Details", ck2:"Checkout — Payment (Demo)", ck3:"Order Complete",
-      priceNote:"Projected Price", addBtn:"Add to Bag", addedBtn:"Added ✓",
-      perPiece:" / piece", remove:"Remove", shipCalc:"Calculated at checkout", menuLabel:"Menu",
+      addBtn:"Add to Bag", perPiece:" / piece", remove:"Remove", shipCalc:"Calculated at checkout", menuLabel:"Menu",
       emptyTitle:"Your bag is empty.", emptyBtn:"View Series 01",
       shipHint:"Shipping is borne by the customer and calculated at checkout by destination.",
       toastAdded:"{name} added to your bag",
@@ -864,22 +871,21 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       toastCardBad:"Card details are incomplete",
       toastTestFilled:"Test card filled in — this is a demo, no charge will be made",
       orderNoLabel:"Order No. {no} (Demo)", recipient:"Recipient", shipTo:"Delivery Address",
-      decLabel:"Decrease quantity", incLabel:"Increase quantity"
+      decLabel:"Decrease quantity", incLabel:"Increase quantity", closeWord:"Close", checkoutWord:"Checkout"
     },
     zh: {
       topbar:"全球配送",
       mastTag:"可穿戴藝術與帽飾 · 台北，台灣",
-      navCollection:"商品系列", navNew:"最新商品", navSeries1:"第一系列・台灣文化", navStory:"品牌故事", navContact:"與我聯繫", navOrdering:"訂購流程",
+      navNew:"最新商品", navSeries1:"第一系列・台灣文化", navStory:"品牌故事", navContact:"與我聯繫", navOrdering:"訂購流程",
       bag:"購物袋", bagTitle:"購物袋",
       heroTitle:"「意想不到的形，<br>化為可穿戴的藝術。」",
       heroText:"將日常輪廓重塑為可穿戴的當代藝術。Auréole 以克制的線條與結構剪裁打造帽款，襯托每個人與生俱來的獨特光暈。",
       ctaExplore:"探索系列", ctaStory:"品牌故事",
-      form1:"佛", form2:"小籠包", form3:"燈籠",
-      secKicker:"精選物件", secTitle:"商品系列",
+      secTitle:"商品系列",
       series1No:"第一系列", series1Title:"台灣文化", series1Count:"共 3 款",
       nextSeriesNo:"下一個系列", nextSeries:"即將推出",
       handmadeNote:"每一頂 Auréole 皆為接單後手工製作，製作約需 14–21 天（不含運送時間）。請耐心等待，你的帽子正在被一針一線完成。",
-      furNote:"部分款式含天然水貂毛裝飾。基於各地法規限制，含天然毛皮之款式恕不配送至瑞士、以色列及美國加州；該地區顧客歡迎私訊洽詢仿毛替代版本。",
+      furNote:"部分款式毛球為天然水貂毛，底部毛邊為仿水貂毛。基於各地法規限制，含天然毛皮之款式恕不配送至瑞士、以色列及美國加州；該地區顧客歡迎私訊洽詢仿毛替代版本。",
       storyKicker:"品牌故事",
       storyTitle:"<span class=\"story-line\">本來不是帽子的東西，</span><span class=\"story-line\">戴上頭。</span>",
       storyLead:"燈籠掛在屋簷下，小籠包在蒸籠裡，還有許多日常的東西。它們本來都不是帽子。",
@@ -891,9 +897,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       philo1:"Auréole 相信，萬物皆有其美。",
       philo2:"我們從習以為常的事物中尋找被忽略的美，將它轉化為意想不到的形。",
       philo3:"每一件作品都為配戴而設計——致敬每一個早已擁有光環、獨自發光，且無可取代的藝術品般的生命。",
-      guideKicker:"訂購流程", guideTitle:"訂購流程",
-      shipTitle:"運送與退換貨",
-      shipNote:"提供全球配送，運費由顧客負擔，於結帳時依配送地區計算。正式出貨與退換貨政策將於開賣時公布。",
+      guideTitle:"訂購流程",
       sizeWord:"尺寸", sizeMeasureLink:"如何量頭圍",
       measureTitle:"01 — 量頭圍",
       measure1:"<b>使用軟皮尺</b>　繞額頭上方、眉毛上約 1–2 公分處，經過耳朵上方，再繞過後腦最凸處，圍成一圈。",
@@ -915,7 +919,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       notesTitle:"04 — 下單注意事項",
       noteHandmade:"<b>手工製作</b>　每一頂皆為接單後手工製作，每頂略有差異，是手作獨有的質感。",
       noteShipping:"<b>運費</b>　提供全球配送，運費由顧客負擔，於結帳時依配送地區計算。",
-      noteFur:"<b>天然毛皮</b>　基於各地法規限制，含天然毛皮之款式恕不配送至瑞士、以色列及美國加州；該地區顧客歡迎私訊洽詢仿毛替代版本。",
+      noteFur:"<b>天然毛皮</b>　部分款式毛球為天然水貂毛，底部毛邊為仿水貂毛。基於各地法規限制，含天然毛皮之款式恕不配送至瑞士、以色列及美國加州；該地區顧客歡迎私訊洽詢仿毛替代版本。",
       noteSizing:"<b>尺寸與訂製</b>　下單前請再次確認尺寸；尺寸不合或有客製需求，請先私訊 Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\">@Aureole_official</a>。",
       contactLabel:"聯絡方式",
       contactTitle:"與我聯繫",
@@ -926,7 +930,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       chooseSizeTitle:"選擇尺寸",
       sizePickerNote:"介於兩種尺寸之間，建議選大一號；頭圍 59 公分以上，歡迎私訊 Instagram 訂製專屬尺寸。",
       footShip:"運送與退換貨",
-      footRights:"© 2026 Auréole. 版權所有。", footRegion:"台灣 · 全球",
+      footRights:"© 2027 Auréole. 版權所有。", footRegion:"台灣 · 全球",
       subtotal:"小計", shipping:"運費", total:"總計",
       goCheckout:"前往結帳（示範）",
       shipLegend:"收件資料",
@@ -946,8 +950,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       doneText:"謝謝你陪 Auréole 走完第一次結帳。<br>這筆訂單是示範，<b>沒有真的扣款、也不會出貨</b>。",
       doneClose:"繼續逛逛",
       ck1:"結帳 — 收件資料", ck2:"結帳 — 付款（示範）", ck3:"訂單完成",
-      priceNote:"預計售價", addBtn:"加入購物袋", addedBtn:"已加入 ✓",
-      perPiece:" / 頂", remove:"移除", shipCalc:"結帳時計算", menuLabel:"選單",
+      addBtn:"加入購物袋", perPiece:" / 頂", remove:"移除", shipCalc:"結帳時計算", menuLabel:"選單",
       emptyTitle:"購物袋還是空的。", emptyBtn:"看第一系列",
       shipHint:"運費由顧客負擔，於結帳時依配送地區計算。",
       toastAdded:"{name} 已加入購物袋",
@@ -956,7 +959,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       toastCardBad:"卡片資料還不完整喔",
       toastTestFilled:"測試卡已帶入，這是示範不會扣款",
       orderNoLabel:"訂單編號 {no}（示範）", recipient:"收件人", shipTo:"配送地址",
-      decLabel:"減少數量", incLabel:"增加數量"
+      decLabel:"減少數量", incLabel:"增加數量", closeWord:"關閉", checkoutWord:"結帳"
     }
   };
   var savedLang = store.get("localStorage", LANG_KEY);
@@ -1046,7 +1049,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     if(!pendingId) return;
     var p = byId[pendingId];
     document.getElementById("sizeProductName").textContent = p.name[lang];
-    document.getElementById("sizeProductPrice").textContent = NT(p.price) + " · " + T("priceNote");
+    document.getElementById("sizeProductPrice").textContent = NT(p.price);
     sizeModal.querySelectorAll("[data-picker-size]").forEach(function(b){
       var on = b.getAttribute("data-picker-size") === pickerSize;
       b.classList.toggle("selected", on);
@@ -1227,6 +1230,12 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     });
     document.getElementById("payLabel").textContent = T("payLabel");
     menuBtn.setAttribute("aria-label", T("menuLabel"));
+    drawer.setAttribute("aria-label", T("bagTitle"));
+    sizeModal.setAttribute("aria-label", T("chooseSizeTitle"));
+    modal.setAttribute("aria-label", T("checkoutWord"));
+    document.getElementById("closeCart").setAttribute("aria-label", T("closeWord"));
+    document.getElementById("closeSize").setAttribute("aria-label", T("closeWord"));
+    document.getElementById("closeCheckout").setAttribute("aria-label", T("closeWord"));
     renderProducts();
     renderCart();
     if(sizeModal.classList.contains("open")) renderSizePicker();
