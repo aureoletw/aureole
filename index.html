@@ -230,6 +230,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:#fff;z-index:120;padding:14px 26px;letter-spacing:.06em;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.scrim,.toast{transition:none}}
+#storyPage{display:none}body.story-open #storyPage{display:block}body.story-open .hero,body.story-open .intro,body.story-open #shop,body.story-open #contact,body.story-open footer{display:none}.back-home{display:inline-block;margin:28px 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
@@ -304,10 +305,13 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       </div>
       <p class="shop-note" data-i18n="shopNote">Series 01 is currently in sampling. Prices shown are projected prices; final pricing and the launch date will be announced once sampling is complete. Checkout on this page is a demo — no payment will be charged.</p>
       <p class="shop-note" style="margin-top:14px" data-i18n="handmadeNote">Each Auréole hat is handmade to order. Please allow 14–21 days for crafting (shipping not included). Thank you for your patience — your hat is being finished stitch by stitch.</p>
+      <p class="shop-note" style="margin-top:14px" data-i18n="furNote">Select styles feature natural mink fur trim. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.</p>
     </div>
   </section>
 
-  <!-- BRAND STORY -->
+  <!-- BRAND STORY (independent page) -->
+  <div id="storyPage">
+  <div class="wrap"><a class="back-home" href="#top" data-i18n="backHome">← Back to Home</a></div>
   <section class="story" id="story">
     <div class="wrap">
       <div>
@@ -335,6 +339,9 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       </div>
     </div>
   </section>
+
+  <div class="wrap"><a class="back-home" href="#top" data-i18n="backHome">← Back to Home</a></div>
+  </div>
 
   <!-- GUIDE / CONTACT -->
   <section id="contact" style="padding-top:76px">
@@ -456,7 +463,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     en: {
       topbar:"Complimentary Shipping on Orders Over NT$ 3,000 · Worldwide Delivery Available",
       mastTag:"Wearable Art & Headwear · Taipei, Taiwan",
-      navCollection:"Collection", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Contact",
+      backHome:"← Back to Home", navCollection:"Collection", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Contact",
       bag:"Bag", bagTitle:"Shopping Bag",
       heroTitle:"“Unexpected forms,<br>made wearable.”",
       heroText:"Everyday silhouettes, reshaped into wearable contemporary art. Auréole crafts headwear with restrained lines and structural tailoring, framing the unique aura everyone is born with.",
@@ -466,6 +473,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       series1No:"Series 01", series1Title:"Taiwan Culture", series1Count:"3 Styles",
       nextSeriesNo:"Next Series", nextSeries:"Coming Soon",
       shopNote:"Series 01 is currently in sampling. Prices shown are projected prices; final pricing and the launch date will be announced once sampling is complete. Checkout on this page is a demo — no payment will be charged.",
+      furNote:"Select styles feature natural mink fur trim. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.",
       handmadeNote:"Each Auréole hat is handmade to order. Please allow 14–21 days for crafting (shipping not included). Thank you for your patience — your hat is being finished stitch by stitch.",
       storyKicker:"Our Story",
       storyTitle:"Things that were never hats,<br>worn on your head.",
@@ -525,7 +533,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     zh: {
       topbar:"訂單滿 NT$ 3,000 免運 · 提供全球配送",
       mastTag:"可穿戴藝術與帽飾 · 台北，台灣",
-      navCollection:"商品系列", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"聯絡我們",
+      backHome:"← 返回首頁", navCollection:"商品系列", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"聯絡我們",
       bag:"購物袋", bagTitle:"購物袋",
       heroTitle:"「意想不到的形，<br>化為可穿戴的藝術。」",
       heroText:"將日常輪廓重塑為可穿戴的當代藝術。Auréole 以克制的線條與結構剪裁打造帽款，襯托每個人與生俱來的獨特光暈。",
@@ -535,6 +543,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       series1No:"第一系列", series1Title:"台灣文化", series1Count:"共 3 款",
       nextSeriesNo:"下一個系列", nextSeries:"即將推出",
       shopNote:"第一系列目前打樣中，售價為預計售價，正式定價與開賣時間將於打樣完成後公布。本頁結帳為示範流程，不會真的扣款。",
+      furNote:"部分款式含天然水貂毛裝飾。基於各地法規限制，含天然毛皮之款式恕不配送至瑞士、以色列及美國加州；該地區顧客歡迎私訊洽詢仿毛替代版本。",
       handmadeNote:"每一頂 Auréole 皆為接單後手工製作，製作約需 14–21 天（不含運送時間）。請耐心等待，你的帽子正在被一針一線完成。",
       storyKicker:"品牌故事",
       storyTitle:"本來不是帽子的東西，<br>戴上頭。",
@@ -789,6 +798,14 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       entries.forEach(function(e){ if(e.isIntersecting) play(); else v.pause(); });
     }, {threshold:.15}).observe(v);
   }
+})();
+</script>
+<script>
+(function(){
+  function openStory(e){ if(e) e.preventDefault(); document.body.classList.add("story-open"); window.scrollTo(0,0); }
+  function closeStory(){ document.body.classList.remove("story-open"); }
+  document.querySelectorAll('a[href="#story"],a[href="#philosophy"]').forEach(function(a){ a.addEventListener("click", openStory); });
+  document.querySelectorAll('a[href="#top"],a[href="#shop"],a[href="#contact"]').forEach(function(a){ a.addEventListener("click", closeStory); });
 })();
 </script>
 </body>
