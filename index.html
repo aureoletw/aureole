@@ -844,10 +844,10 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 </script>
 <script>
 (function(){
-  function openStory(e){ if(e) e.preventDefault(); try{localStorage.setItem("aureolePage","story");}catch(x){} document.body.classList.remove("order-open"); document.body.classList.remove("contact-open"); document.body.classList.add("story-open"); window.scrollTo(0,0); }
-  function openOrder(e){ if(e) e.preventDefault(); try{localStorage.setItem("aureolePage","order");}catch(x){} document.body.classList.remove("story-open"); document.body.classList.remove("contact-open"); document.body.classList.add("order-open"); window.scrollTo(0,0); }
-  function closeStory(){ try{localStorage.setItem("aureolePage","home");}catch(x){} document.body.classList.remove("story-open"); document.body.classList.remove("order-open"); document.body.classList.remove("contact-open"); }
-  function openContact(e){ if(e) e.preventDefault(); closeStory(); try{localStorage.setItem("aureolePage","contact");}catch(x){} document.body.classList.add("contact-open"); window.scrollTo(0,0); }
+  function openStory(e){ if(e) e.preventDefault(); try{localStorage.setItem("aureolePage","story");history.replaceState(null,"","#story");}catch(x){} document.body.classList.remove("order-open"); document.body.classList.remove("contact-open"); document.body.classList.add("story-open"); window.scrollTo(0,0); }
+  function openOrder(e){ if(e) e.preventDefault(); try{localStorage.setItem("aureolePage","order");history.replaceState(null,"","#ordering");}catch(x){} document.body.classList.remove("story-open"); document.body.classList.remove("contact-open"); document.body.classList.add("order-open"); window.scrollTo(0,0); }
+  function closeStory(){ try{localStorage.setItem("aureolePage","home");history.replaceState(null,"","#top");}catch(x){} document.body.classList.remove("story-open"); document.body.classList.remove("order-open"); document.body.classList.remove("contact-open"); }
+  function openContact(e){ if(e) e.preventDefault(); closeStory(); try{localStorage.setItem("aureolePage","contact");history.replaceState(null,"","#contactus");}catch(x){} document.body.classList.add("contact-open"); window.scrollTo(0,0); }
   document.querySelectorAll('a[href="#contactus"]').forEach(function(a){ a.addEventListener("click", openContact); });
   document.querySelectorAll('a[href="#story"],a[href="#philosophy"]').forEach(function(a){ a.addEventListener("click", openStory); });
   document.querySelectorAll('a[href="#contact"]').forEach(function(a){ a.addEventListener("click", openOrder); });
@@ -863,7 +863,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   window.addEventListener("scroll",function(){ if(links.classList.contains("open")){ links.classList.remove("open"); document.querySelector(".nav").classList.remove("menu-open"); btn.textContent="☰"; btn.setAttribute("aria-expanded","false"); } },{passive:true});
   links.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ links.classList.remove("open"); document.querySelector(".nav").classList.remove("menu-open"); btn.textContent="☰"; btn.setAttribute("aria-expanded","false"); }); });
 })();
-try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; var savedPage=localStorage.getItem("aureolePage"); if(savedPage==="story") openStory(); else if(savedPage==="order") openOrder(); else if(savedPage==="contact") openContact(); window.scrollTo(0,0); }catch(x){}
+try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; var savedPage=localStorage.getItem("aureolePage"); var h=location.hash; if(h==="#story"||h==="#philosophy")savedPage="story"; else if(h==="#ordering"||h==="#contact")savedPage="order"; else if(h==="#contactus")savedPage="contact"; else if(h==="#top"||h==="#shop")savedPage="home"; if(savedPage==="story") openStory(); else if(savedPage==="order") openOrder(); else if(savedPage==="contact") openContact(); window.scrollTo(0,0); }catch(x){}
 </script>
 </body>
 </html>
