@@ -7,43 +7,59 @@
 <script>
 /* Decide the opening page before anything is painted, so opening or
    refreshing never visibly slides: the browser must not restore the old
-   scroll position, the page the customer was on is restored when the
-   address has lost its #page part (a refresh inside an app shell or a
-   private tab can drop both the hash and the session record, so the
-   remembered page is kept in localStorage as well and honoured on a
-   reload, or while it is still recent — a genuinely new visit to the
-   bare address still starts at home), and in-page anchors (#shop /
-   #philosophy) are normalised to that page's own hash before the
-   browser can fragment-scroll down to them and the router then has to
-   pull the page back up. data-initial-view lets the CSS below show the
-   right page (and the transparent header over the cover) from the very
-   first frame; the router removes it once it has taken over. */
+   scroll position, and in-page anchors (#shop / #philosophy) are
+   normalised to that page's own hash before the browser can
+   fragment-scroll down to them and the router then has to pull the
+   page back up. data-initial-view lets the CSS below show the right
+   page (and the transparent header over the cover) from the very
+   first frame; the router removes it once it has taken over.
+
+   Refreshing stays on the page being read; closing the site and
+   opening it again starts at home. The navigation type tells the two
+   apart: a reload restores the remembered page even when the address
+   has lost its #page part (a refresh inside an app shell or a private
+   tab can drop both the hash and the session record, so the remembered
+   page is kept in localStorage as well as sessionStorage), while a
+   fresh navigation — typed address, tapped link, or a tab the browser
+   restored after it was closed — starts at home whenever it is only
+   bringing back the page last read. A first-time deep link to a
+   sub-page (no matching remembered page) still opens on that page,
+   and going back/forward returns to the page that entry was on. */
 (function(){
   try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
   var known = ["#top","#shop","#story","#philosophy","#ordering","#contact"];
   var h = location.hash;
-  if(known.indexOf(h) === -1){
-    var readSaved = function(area){
-      try{
-        var saved = JSON.parse(window[area].getItem("aureole_view_v1") || "null");
-        return (saved && known.indexOf(saved.hash) > -1) ? saved : null;
-      }catch(e){ return null; }
-    };
-    var saved = readSaved("sessionStorage");
-    if(saved){
-      h = saved.hash;
-    }else{
-      saved = readSaved("localStorage");
-      if(saved){
-        var navType = "";
-        try{
-          var entries = performance.getEntriesByType("navigation");
-          if(entries && entries.length) navType = entries[0].type;
-        }catch(e){}
-        var recent = !saved.at || (Date.now() - saved.at < 60 * 60 * 1000);
-        if(navType === "reload" || recent) h = saved.hash;
-      }
-    }
+  var navType = "";
+  try{
+    var entries = performance.getEntriesByType("navigation");
+    if(entries && entries.length) navType = entries[0].type;
+  }catch(e){}
+  var readSaved = function(area){
+    try{
+      var saved = JSON.parse(window[area].getItem("aureole_view_v1") || "null");
+      return (saved && known.indexOf(saved.hash) > -1) ? saved : null;
+    }catch(e){ return null; }
+  };
+  var sessionSaved = readSaved("sessionStorage");
+  var saved = sessionSaved || readSaved("localStorage");
+  var savedHash = saved ? saved.hash : "";
+  /* #philosophy is a section of the story page, so it counts as the
+     same remembered page */
+  var sameAsSaved = !!savedHash && (h === savedHash || (savedHash === "#story" && h === "#philosophy"));
+  if(navType === "reload" || (!navType && sessionSaved)){
+    /* refresh: stay on the page being read, restoring it from the
+       remembered page when the address lost its #page part. With no
+       navigation type to go on, a surviving session record means the
+       same tab, so that is treated as a refresh too. */
+    if(known.indexOf(h) === -1 && savedHash) h = savedHash;
+  }else if(navType !== "back_forward" && sameAsSaved){
+    /* closed and opened again (including a restored tab carrying the
+       old #page address): start at home */
+    h = "#top";
+  }else if(known.indexOf(h) === -1){
+    /* a fresh visit to the bare address — or an unknown hash, which is
+       normalised to the home hash — starts at home */
+    h = h ? "#top" : "";
   }
   var view = (h === "#story" || h === "#philosophy") ? "story"
     : h === "#ordering" ? "ordering"
@@ -764,8 +780,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
      - the current page lives in sessionStorage and localStorage, so a
        refresh stays on the page they were reading instead of jumping
        back home even when the refresh drops the #page part of the
-       address and the session record with it, while a brand-new visit
-       to the bare address still starts at home. The scroll position is
+       address and the session record with it, while closing the site
+       and opening it again starts at home. The scroll position is
        deliberately not kept: opening or refreshing always lands at the
        top of that page, never half-scrolled.
      Every access is guarded: private browsing or a blocked storage
@@ -1264,10 +1280,11 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
      (not the raw address, which may have lost its #page part) in both
      sessionStorage and localStorage: a refresh inside an app shell or
      a private tab can lose the hash and the session record together,
-     and localStorage is what survives that. The timestamp lets the
-     head script tell a refresh / quick return from a brand-new visit. */
+     and localStorage is what survives that. The head script honours
+     the remembered page on a reload, and uses it on a fresh open to
+     recognise a tab restored after closing and start at home instead. */
   function rememberView(){
-    var saved = { hash: currentView === "home" ? "#top" : "#" + currentView, at: Date.now() };
+    var saved = { hash: currentView === "home" ? "#top" : "#" + currentView };
     store.set("sessionStorage", VIEW_KEY, saved);
     store.set("localStorage", VIEW_KEY, saved);
   }
