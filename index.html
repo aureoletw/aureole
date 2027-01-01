@@ -124,7 +124,7 @@ section{padding:76px 0;scroll-margin-top:110px}
 .meta-price{font-size:.82rem;white-space:nowrap;text-align:right}
 .meta-price small{display:block;font-size:.58rem;letter-spacing:.16em;color:var(--muted);margin-top:2px;text-transform:uppercase}
 .card-meta .desc{color:var(--muted);font-size:.82rem;line-height:1.85;margin:10px 0 0;flex:1}
-.size-row{display:flex;gap:8px;margin-top:16px}.size-btn{flex:1;border:1px solid var(--line);background:transparent;padding:10px 0;font-size:.68rem;letter-spacing:.12em;cursor:pointer;color:var(--ink)}.size-btn.active{border-color:var(--ink);background:var(--ink);color:#fff}.add-btn{margin-top:16px;background:transparent;color:var(--ink);border:none;border-top:1px solid var(--ink);padding:14px 0;font-size:.68rem;letter-spacing:.22em;min-height:48px;text-transform:uppercase;border-radius:0;width:100%;text-align:left}
+#sizeModal{display:flex;align-items:center;justify-content:center}#sizeModal[hidden]{display:none!important}.size-row{display:flex;gap:8px;margin-top:16px}.size-btn{flex:1;border:1px solid var(--line);background:transparent;padding:10px 0;font-size:.68rem;letter-spacing:.12em;cursor:pointer;color:var(--ink)}.size-btn.active{border-color:var(--ink);background:var(--ink);color:#fff}.add-btn{margin-top:16px;background:transparent;color:var(--ink);border:none;border-top:1px solid var(--ink);padding:14px 0;font-size:.68rem;letter-spacing:.22em;min-height:48px;text-transform:uppercase;border-radius:0;width:100%;text-align:left}
 .add-btn:hover,.add-btn.added{background:var(--ink);color:#fff;padding-left:12px}
 .shop-note{color:var(--muted);font-size:.8rem;line-height:1.9;margin:52px 0 0;max-width:52em}
 
@@ -841,7 +841,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   links.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ links.classList.remove("open"); btn.textContent="☰"; btn.setAttribute("aria-expanded","false"); }); });
 })();
 </script>
-<div id="sizeModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;display:flex;align-items:center;justify-content:center">
+<div id="sizeModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;align-items:center;justify-content:center">
   <div style="background:#fff;color:#111;padding:36px 32px;max-width:420px;width:calc(100% - 40px);text-align:center">
     <h3 id="sizeTitle" style="font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin:0 0 8px">Select Size</h3>
     <p id="sizeName" style="margin:0 0 22px;color:#666"></p>
