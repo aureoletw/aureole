@@ -125,7 +125,7 @@ section{padding:76px 0;scroll-margin-top:110px}
 .meta-price{font-size:.82rem;white-space:nowrap;text-align:right}
 .meta-price small{display:block;font-size:.58rem;letter-spacing:.16em;color:var(--muted);margin-top:2px;text-transform:uppercase}
 .card-meta .desc{color:var(--muted);font-size:.82rem;line-height:1.85;margin:10px 0 0;flex:1}
-.add-btn{margin-top:16px;background:transparent;color:var(--ink);border:none;border-top:1px solid var(--ink);padding:14px 0;font-size:.68rem;letter-spacing:.22em;min-height:48px;text-transform:uppercase;border-radius:0;width:100%;text-align:left}
+.size-row{display:flex;gap:8px;margin-top:16px}.size-btn{flex:1;border:1px solid var(--line);background:transparent;padding:10px 0;font-size:.68rem;letter-spacing:.12em;cursor:pointer;color:var(--ink)}.size-btn.active{border-color:var(--ink);background:var(--ink);color:#fff}.add-btn{margin-top:16px;background:transparent;color:var(--ink);border:none;border-top:1px solid var(--ink);padding:14px 0;font-size:.68rem;letter-spacing:.22em;min-height:48px;text-transform:uppercase;border-radius:0;width:100%;text-align:left}
 .add-btn:hover,.add-btn.added{background:var(--ink);color:#fff;padding-left:12px}
 .shop-note{color:var(--muted);font-size:.8rem;line-height:1.9;margin:52px 0 0;max-width:52em}
 
@@ -362,9 +362,13 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
           <p class="note" data-i18n="shipNote">Shipping &amp; Returns: worldwide delivery available; shipping is paid by the customer and calculated at checkout by destination. Final shipping and returns policies will be announced at launch.</p>
         </div>
         <div class="panel">
+          <h3 data-i18n="sizeTitle">Size Guide — Measure Your Head</h3>
+          <p class="note" data-i18n="sizeGuide"></p>
+        </div>
+        <div class="panel">
           <h3 data-i18n="orderTitle">How to Order (Demo)</h3>
           <ol class="steps">
-            <li data-i18n-html="step1"><b>01 — Select</b>　Add your favourite pieces to your bag and adjust the quantities.</li>
+            <li data-i18n-html="step1"><b>01 — Select</b>　Measure your head, choose your size (S 54 / M 56 / L 58), add pieces to your bag and adjust quantities.</li>
             <li data-i18n-html="step2"><b>02 — Details</b>　Enter your name, phone, email and delivery address.</li>
             <li data-i18n-html="step3"><b>03 — Payment (Demo)</b>　Complete the demo payment with a test card. No real charge will be made — please do not enter a real card number.</li>
             <li data-i18n-html="step4"><b>04 — Confirmed</b>　A demo order number is generated; this is how ordering will work once the collection launches.</li>
@@ -499,7 +503,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       shipTitle:"Shipping & Returns", sizeF:"Size F · One Size",
       shipNote:"Shipping & Returns: worldwide delivery available; shipping is paid by the customer and calculated at checkout by destination. Final shipping and returns policies will be announced at launch.",
       orderTitle:"How to Order (Demo)",
-      step1:"<b>01 — Select</b>　Add your favourite pieces to your bag and adjust the quantities.",
+      step1:"<b>01 — Select</b>　Measure your head, choose your size (S 54 / M 56 / L 58), add pieces to your bag and adjust quantities.",
       step2:"<b>02 — Details</b>　Enter your name, phone, email and delivery address.",
       step3:"<b>03 — Payment (Demo)</b>　Complete the demo payment with a test card. No real charge will be made — please do not enter a real card number.",
       step4:"<b>04 — Confirmed</b>　A demo order number is generated; this is how ordering will work once the collection launches.",
@@ -526,7 +530,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       doneText:"Thank you for walking through Auréole's first checkout with us.<br>This order is a demo — <b>no payment has been charged and nothing will be shipped</b>.",
       doneClose:"Continue Shopping",
       ck1:"Checkout — Shipping Details", ck2:"Checkout — Payment (Demo)", ck3:"Order Complete",
-      priceNote:"Projected Price", addBtn:"Add to Bag", addedBtn:"Added ✓",
+      sizeTitle:"Size Guide — Measure Your Head", sizeGuide:"Use a soft tape around your forehead, about 1–2 cm above the brows, above the ears and around the fullest part of the back of the head. Keep it level, not tight; measure twice and take the larger number. No tape? Use a string, then measure it against a ruler. Head circumference 53 cm or under: S 54 · 54–56 cm: M 56 · 57–58 cm: L 58. Between sizes, or preferring a lower, relaxed fit, choose the larger size. 59 cm and above: message us on Instagram @Aureole_official for a custom size. Each hat is handmade to order (14–21 days, shipping not included); slight variations are part of handmade work. Shipping is paid by the customer and calculated at checkout by destination.", priceNote:"Projected Price", addBtn:"Add to Bag", addedBtn:"Added ✓",
       perPiece:" / piece", remove:"Remove", freeShipWord:"Free",
       emptyTitle:"Your bag is empty.", emptyBtn:"View Series 01",
       shipHintFree:"Shipping is calculated at checkout by destination",
@@ -596,7 +600,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       doneText:"謝謝你陪 Auréole 走完第一次結帳。<br>這筆訂單是示範，<b>沒有真的扣款、也不會出貨</b>。",
       doneClose:"繼續逛逛",
       ck1:"結帳 — 收件資料", ck2:"結帳 — 付款（示範）", ck3:"訂單完成",
-      priceNote:"預計售價", addBtn:"加入購物袋", addedBtn:"已加入 ✓",
+      sizeTitle:"尺寸指南 — 如何量頭圍", sizeGuide:"用軟皮尺繞額頭上方、眉毛上約 1–2 公分、耳朵上方、後腦最凸處一圈，保持水平、不要拉太緊，量兩次取較大值。沒有皮尺可用繩子量再對尺。頭圍 53 公分以下選 S 54 · 54–56 公分選 M 56 · 57–58 公分選 L 58。介於兩者之間，或喜歡寬鬆戴低，選大一號。59 公分以上請私訊 Instagram @Aureole_official 訂製尺寸。每頂接單後手工製作（14–21 天，不含運送），手工略有差異屬正常。運費由顧客負擔，於結帳時依配送地區計算。", priceNote:"預計售價", addBtn:"加入購物袋", addedBtn:"已加入 ✓",
       perPiece:" / 頂", remove:"移除", freeShipWord:"免運",
       emptyTitle:"購物袋還是空的。", emptyBtn:"看第一系列",
       shipHintFree:"運費於結帳時依配送地區計算",
@@ -634,6 +638,9 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
         + '<div class="card-meta"><div class="meta-row"><h3>'+p.name[lang]+'</h3>'
         + '<span class="meta-price">'+NT(p.price)+'<small>'+T("priceNote")+'</small></span></div>'
         + '<p class="desc">'+p.desc[lang]+'</p>'
+        + '<div class="size-row" role="group" aria-label="Size">'
+        + ['S 54','M 56','L 58'].map(function(s){ return '<button type="button" class="size-btn'+(s==='M 56'?' active':'')+'" data-size="'+s+'">'+s+'</button>'; }).join('')
+        + '</div>'
         + '<button class="add-btn" data-add="'+p.id+'">'+T("addBtn")+'</button></div>';
       grid.appendChild(card);
     });
@@ -645,7 +652,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   var cart = {};
   var cartCount = document.getElementById("cartCount"), cartBody = document.getElementById("cartBody"), cartFoot = document.getElementById("cartFoot");
   var FREE_SHIP = 3000, SHIP = 120;
-  function totals(){ var sub=0,count=0; Object.keys(cart).forEach(function(id){ sub+=byId[id].price*cart[id]; count+=cart[id]; }); var ship = sub===0?0:SHIP; return {sub:sub,ship:ship,grand:sub+ship,count:count}; }
+  function totals(){ var sub=0,count=0; Object.keys(cart).forEach(function(k){ var id=k.split("|")[0]; sub+=byId[id].price*cart[k]; count+=cart[k]; }); var ship = sub===0?0:SHIP; return {sub:sub,ship:ship,grand:sub+ship,count:count}; }
   function summaryHTML(){ var t=totals(); return '<div class="sum-row"><span>'+T("subtotal")+'</span><span>'+NT(t.sub)+'</span></div><div class="sum-row"><span>'+T("shipping")+'</span><span>'+NT(t.ship)+'</span></div><div class="sum-row grand"><span>'+T("total")+'</span><span>'+NT(t.grand)+'</span></div>'; }
   function renderCart(){
     var t = totals(); cartCount.textContent = t.count;
@@ -658,8 +665,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     }
     cartBody.innerHTML = "";
     ids.forEach(function(id){
-      var p = byId[id], qty = cart[id], row = document.createElement("div"); row.className = "cart-item";
-      row.innerHTML = '<div class="ci-art" aria-hidden="true">'+p.glyph+'</div><div class="ci-main"><h4>'+p.name[lang]+'</h4><div class="ci-price">'+NT(p.price)+T("perPiece")+'</div><span class="qty"><button data-dec="'+id+'" aria-label="'+T("decLabel")+'">−</button><output>'+qty+'</output><button data-inc="'+id+'" aria-label="'+T("incLabel")+'">+</button></span></div><div class="ci-right"><span class="ci-total">'+NT(p.price*qty)+'</span><button class="remove-btn" data-remove="'+id+'">'+T("remove")+'</button></div>';
+      var parts=id.split("|"), p = byId[parts[0]], qty = cart[id], row = document.createElement("div"); row.className = "cart-item";
+      row.innerHTML = '<div class="ci-art" aria-hidden="true">'+p.glyph+'</div><div class="ci-main"><h4>'+p.name[lang]+' · '+(parts[1]||"M 56")+'</h4><div class="ci-price">'+NT(p.price)+T("perPiece")+'</div><span class="qty"><button data-dec="'+id+'" aria-label="'+T("decLabel")+'">−</button><output>'+qty+'</output><button data-inc="'+id+'" aria-label="'+T("incLabel")+'">+</button></span></div><div class="ci-right"><span class="ci-total">'+NT(p.price*qty)+'</span><button class="remove-btn" data-remove="'+id+'">'+T("remove")+'</button></div>';
       cartBody.appendChild(row);
     });
     cartFoot.hidden = false;
@@ -670,8 +677,10 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   }
 
   document.addEventListener("click", function(e){
+    var sz = e.target.closest("[data-size]");
+    if(sz){ sz.parentElement.querySelectorAll(".size-btn").forEach(function(b){ b.classList.remove("active"); }); sz.classList.add("active"); return; }
     var add = e.target.closest("[data-add]");
-    if(add){ var id = add.getAttribute("data-add"); cart[id]=(cart[id]||0)+1; renderCart(); add.classList.add("added"); var old=add.textContent; add.textContent=T("addedBtn"); setTimeout(function(){ add.classList.remove("added"); add.textContent=old; },1300); showToast(T("toastAdded").replace("{name}", byId[id].name[lang])); return; }
+    if(add){ var pid = add.getAttribute("data-add"); var sel = add.closest(".card-meta").querySelector(".size-btn.active"); var id = pid+"|"+(sel?sel.getAttribute("data-size"):"M 56"); cart[id]=(cart[id]||0)+1; renderCart(); add.classList.add("added"); var old=add.textContent; add.textContent=T("addedBtn"); setTimeout(function(){ add.classList.remove("added"); add.textContent=old; },1300); showToast(T("toastAdded").replace("{name}", byId[pid].name[lang]+" "+id.split("|")[1])); return; }
     var inc = e.target.closest("[data-inc]"); if(inc){ cart[inc.getAttribute("data-inc")]++; renderCart(); return; }
     var dec = e.target.closest("[data-dec]"); if(dec){ var d=dec.getAttribute("data-dec"); cart[d]--; if(cart[d]<=0) delete cart[d]; renderCart(); return; }
     var rem = e.target.closest("[data-remove]"); if(rem){ delete cart[rem.getAttribute("data-remove")]; renderCart(); return; }
