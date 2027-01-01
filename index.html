@@ -40,14 +40,14 @@ a{color:var(--ink)}
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;background:transparent;color:#fff;transition:background .3s,color .3s}
 .nav a{color:inherit}
 .nav :focus-visible{outline-color:#fff}
-.nav.scrolled,.nav.menu-open{background:#ffffff;color:var(--ink);border-bottom:1px solid var(--line)}
-.nav.scrolled .topbar{display:none}
+.nav.scrolled{background:#ffffff;color:var(--ink);border-bottom:1px solid var(--line)}.nav.menu-open{background:#000;color:#fff;border-bottom:1px solid #000}
+.nav.scrolled .topbar,.nav.menu-open .topbar{display:none}
 .nav.scrolled :focus-visible{outline-color:var(--ink)}
 .nav.scrolled .topbar{color:var(--ink);border-bottom-color:var(--line)}
-.nav.scrolled .lang-toggle button,.nav.menu-open .lang-toggle button{color:var(--muted)}
-.nav.scrolled .lang-toggle button.active,.nav.menu-open .lang-toggle button.active{color:var(--ink)}
+.nav.scrolled .lang-toggle button{color:var(--muted)}.nav.menu-open .lang-toggle button{color:rgba(255,255,255,.6)}
+.nav.scrolled .lang-toggle button.active{color:var(--ink)}.nav.menu-open .lang-toggle button.active{color:#fff}
 .nav.scrolled .lang-toggle .sep{color:var(--line)}
-.nav.scrolled .bag-btn,.nav.menu-open .bag-btn{color:var(--ink)}
+.nav.scrolled .bag-btn{color:var(--ink)}.nav.menu-open .bag-btn{color:#fff}
 .nav-in{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .nav-brand{font-family:var(--serif);font-weight:600;font-size:1.35rem;letter-spacing:.02em;text-decoration:none;margin-right:26px;padding:8px 0}
 .nav-links{display:flex;gap:2px;flex-wrap:wrap}
