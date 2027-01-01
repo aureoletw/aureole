@@ -234,7 +234,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:#fff;z-index:120;padding:14px 26px;letter-spacing:.06em;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.scrim,.toast{transition:none}}
-#storyPage{display:none}body.story-open #storyPage{display:block}body.story-open .hero,body.story-open .intro,body.story-open #shop,body.story-open #contact,body.story-open footer{display:none}.back-home{display:inline-block;margin:28px 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:inherit;text-decoration:none}
+#storyPage,#orderPage{display:none}body.story-open #storyPage,body.order-open #orderPage{display:block}body.story-open .hero,body.story-open .intro,body.story-open #shop,body.story-open #contact,body.story-open footer,body.order-open .hero,body.order-open .intro,body.order-open #shop,body.order-open footer{display:none}.back-home{display:inline-block;margin:28px 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
@@ -247,7 +247,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       <a href="#shop" data-i18n="navCollection">Collection</a>
       <a href="#story" data-i18n="navStory">Story</a>
       <a href="#philosophy" data-i18n="navPhilosophy">Philosophy</a>
-      <a href="#contact" data-i18n="navContact">Contact</a>
+      <a href="#contact" data-i18n="navContact">Ordering</a>
     </nav>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" id="langEn" class="active">EN</button>
@@ -348,7 +348,9 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   <div class="wrap"><a class="back-home" href="#top" data-i18n="backHome">← Back to Home</a></div>
   </div>
 
-  <!-- GUIDE / CONTACT -->
+  <!-- ORDERING (independent page) -->
+  <div id="orderPage">
+  <div class="wrap"><a class="back-home" href="#top" data-i18n="backHome">← Back to Home</a></div>
   <section id="contact" style="padding-top:76px">
     <div class="wrap">
       <div class="sec-top" style="margin-bottom:44px">
@@ -372,6 +374,8 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       </div>
     </div>
   </section>
+  <div class="wrap"><a class="back-home" href="#top" data-i18n="backHome">← Back to Home</a></div>
+  </div>
 </main>
 
 <footer>
@@ -468,7 +472,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     en: {
       topbar:"Worldwide Delivery · Shipping Calculated at Checkout",
       mastTag:"Wearable Art & Headwear · Taipei, Taiwan",
-      backHome:"← Back to Home", navCollection:"Collection", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Contact",
+      backHome:"← Back to Home", navCollection:"Collection", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Ordering",
       bag:"Bag", bagTitle:"Shopping Bag",
       heroTitle:"“Unexpected forms,<br>made wearable.”",
       heroText:"Everyday silhouettes, reshaped into wearable contemporary art. Auréole crafts headwear with restrained lines and structural tailoring, framing the unique aura everyone is born with.",
@@ -538,7 +542,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     zh: {
       topbar:"全球配送 · 運費於結帳時計算",
       mastTag:"可穿戴藝術與帽飾 · 台北，台灣",
-      backHome:"← 返回首頁", navCollection:"商品系列", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"聯絡我們",
+      backHome:"← 返回首頁", navCollection:"商品系列", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"訂購流程",
       bag:"購物袋", bagTitle:"購物袋",
       heroTitle:"「意想不到的形，<br>化為可穿戴的藝術。」",
       heroText:"將日常輪廓重塑為可穿戴的當代藝術。Auréole 以克制的線條與結構剪裁打造帽款，襯托每個人與生俱來的獨特光暈。",
@@ -807,10 +811,12 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 </script>
 <script>
 (function(){
-  function openStory(e){ if(e) e.preventDefault(); document.body.classList.add("story-open"); window.scrollTo(0,0); }
-  function closeStory(){ document.body.classList.remove("story-open"); }
+  function openStory(e){ if(e) e.preventDefault(); document.body.classList.remove("order-open"); document.body.classList.add("story-open"); window.scrollTo(0,0); }
+  function openOrder(e){ if(e) e.preventDefault(); document.body.classList.remove("story-open"); document.body.classList.add("order-open"); window.scrollTo(0,0); }
+  function closeStory(){ document.body.classList.remove("story-open"); document.body.classList.remove("order-open"); }
   document.querySelectorAll('a[href="#story"],a[href="#philosophy"]').forEach(function(a){ a.addEventListener("click", openStory); });
-  document.querySelectorAll('a[href="#top"],a[href="#shop"],a[href="#contact"]').forEach(function(a){ a.addEventListener("click", closeStory); });
+  document.querySelectorAll('a[href="#contact"]').forEach(function(a){ a.addEventListener("click", openOrder); });
+  document.querySelectorAll('a[href="#top"],a[href="#shop"]').forEach(function(a){ a.addEventListener("click", closeStory); });
 })();
 </script>
 <script>
