@@ -149,7 +149,7 @@ section{padding:76px 0;scroll-margin-top:110px}
 .philo-cols p{margin:0;line-height:2;color:var(--body);font-size:.95rem}
 
 /* guide / contact */
-.guide-grid{display:grid;gap:48px}
+.sg p{padding:16px 0;border-bottom:1px solid var(--line);line-height:1.9}.sg-grey{color:var(--muted)}.sg h4{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;margin:28px 0 8px}.sg-size{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.sg-size i{font-family:var(--serif);font-size:1.3rem;font-style:normal}.guide-grid{display:grid;gap:48px}
 @media(min-width:860px){.guide-grid{grid-template-columns:1fr 1fr;gap:96px}}
 .panel h3{margin:0 0 20px;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400}
 .size-row{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:.9rem;align-items:baseline;color:var(--body)}
@@ -368,7 +368,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
         </div>
         <div class="panel">
           <h3 data-i18n="sizeTitle">Size Guide — Measure Your Head</h3>
-          <p class="note" data-i18n="sizeGuide"></p>
+          <div data-i18n-html="sizeGuideHtml"></div>
         </div>
         <div class="panel">
           <h3 data-i18n="orderTitle">How to Order (Demo)</h3>
@@ -555,7 +555,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       doneText:"Thank you for walking through Auréole's first checkout with us.<br>This order is a demo — <b>no payment has been charged and nothing will be shipped</b>.",
       doneClose:"Continue Shopping",
       ck1:"Checkout — Shipping Details", ck2:"Checkout — Payment (Demo)", ck3:"Order Complete",
-      sizeTitle:"Size Guide — Measure Your Head", sizeGuide:"Use a soft tape around your forehead, about 1–2 cm above the brows, above the ears and around the fullest part of the back of the head. Keep it level, not tight; measure twice and take the larger number. No tape? Use a string, then measure it against a ruler. Head circumference 53 cm or under: S 54 · 54–56 cm: M 56 · 57–58 cm: L 58. Between sizes, or preferring a lower, relaxed fit, choose the larger size. 59 cm and above: message us on Instagram @Aureole_official for a custom size. Each hat is handmade to order (14–21 days, shipping not included); slight variations are part of handmade work. Shipping is paid by the customer and calculated at checkout by destination.", priceNote:"Projected Price", addBtn:"Add to Bag", addedBtn:"Added ✓",
+      sizeTitle:"Size Guide — Measure Your Head", sizeGuideHtml:"<div class=\"sg\"><p><b>Soft tape</b>　Around your forehead, about 1–2 cm above the brows, above the ears and around the fullest part of the back of the head. Keep it level, not tight.</p><p><b>Measure twice</b>　Take the measurement twice and use the larger number.</p><p><b>No tape?</b>　Wrap a piece of string or ribbon around your head the same way, mark where it meets, then measure the string against a ruler.</p><p class=\"sg-grey\">Measure over your hair as you would normally wear it, without tying it up high or adding extra volume.</p><h4>02 — Choose Your Size</h4><div class=\"sg-size\"><span><i>S</i> 54 CM</span><span>Head circumference 53 cm or under</span></div><div class=\"sg-size\"><span><i>M</i> 56 CM</span><span>Head circumference 54–56 cm</span></div><div class=\"sg-size\"><span><i>L</i> 58 CM</span><span>Head circumference 57–58 cm</span></div><p><b>Between sizes?</b>　Choose the larger size — especially if you prefer a relaxed fit or wearing your hat lower.</p><p><b>59 cm or above</b>　Please message us on Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">@Aureole_official</a> for a made-to-measure piece.</p></div>", priceNote:"Projected Price", addBtn:"Add to Bag", addedBtn:"Added ✓",
       perPiece:" / piece", remove:"Remove", freeShipWord:"Free",
       emptyTitle:"Your bag is empty.", emptyBtn:"View Series 01",
       shipHintFree:"Shipping is calculated at checkout by destination",
@@ -625,7 +625,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       doneText:"謝謝你陪 Auréole 走完第一次結帳。<br>這筆訂單是示範，<b>沒有真的扣款、也不會出貨</b>。",
       doneClose:"繼續逛逛",
       ck1:"結帳 — 收件資料", ck2:"結帳 — 付款（示範）", ck3:"訂單完成",
-      sizeTitle:"尺寸指南 — 如何量頭圍", sizeGuide:"用軟皮尺繞額頭上方、眉毛上約 1–2 公分、耳朵上方、後腦最凸處一圈，保持水平、不要拉太緊，量兩次取較大值。沒有皮尺可用繩子量再對尺。頭圍 53 公分以下選 S 54 · 54–56 公分選 M 56 · 57–58 公分選 L 58。介於兩者之間，或喜歡寬鬆戴低，選大一號。59 公分以上請私訊 Instagram @Aureole_official 訂製尺寸。每頂接單後手工製作（14–21 天，不含運送），手工略有差異屬正常。運費由顧客負擔，於結帳時依配送地區計算。", priceNote:"預計售價", addBtn:"加入購物袋", addedBtn:"已加入 ✓",
+      sizeTitle:"尺寸指南 — 如何量頭圍", sizeGuideHtml:"<div class=\"sg\"><p><b>軟皮尺</b>　繞額頭、眉毛上約 1–2 公分、耳朵上方、後腦最凸處一圈，保持水平、不要拉太緊。</p><p><b>量兩次</b>　量兩次，取較大的數字。</p><p><b>沒有皮尺？</b>　用繩子或緞帶同樣繞頭一圈，做記號後再對尺量長度。</p><p class=\"sg-grey\">照平常戴帽子的髮型量，不要把頭髮綁太高或刻意增加髮量。</p><h4>02 — 選擇尺寸</h4><div class=\"sg-size\"><span><i>S</i> 54 CM</span><span>頭圍 53 公分以下</span></div><div class=\"sg-size\"><span><i>M</i> 56 CM</span><span>頭圍 54–56 公分</span></div><div class=\"sg-size\"><span><i>L</i> 58 CM</span><span>頭圍 57–58 公分</span></div><p><b>介於兩號之間？</b>　選大一號，喜歡寬鬆或戴低一點也選大一號。</p><p><b>59 公分以上</b>　請私訊 Instagram <a href=\"https://www.instagram.com/Aureole_official\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">@Aureole_official</a> 訂製尺寸。</p></div>", priceNote:"預計售價", addBtn:"加入購物袋", addedBtn:"已加入 ✓",
       perPiece:" / 頂", remove:"移除", freeShipWord:"免運",
       emptyTitle:"購物袋還是空的。", emptyBtn:"看第一系列",
       shipHintFree:"運費於結帳時依配送地區計算",
