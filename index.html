@@ -814,6 +814,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   /* transparent nav over the cover film; solid as soon as the page scrolls, so hero type never shows through it */
   var siteNav = document.getElementById("siteNav"), heroEl = document.querySelector(".hero");
   function navState(){ siteNav.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("touchmove",function(){ if(links.classList.contains("open")){ links.classList.remove("open"); document.querySelector(".nav").classList.remove("menu-open"); btn.textContent="☰"; } },{passive:true});
   window.addEventListener("scroll", navState, {passive:true});
   window.addEventListener("resize", navState);
   navState();
