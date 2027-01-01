@@ -472,6 +472,19 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div id="sizeModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;align-items:center;justify-content:center">
+  <div style="background:#fff;color:#111;padding:36px 32px;max-width:420px;width:calc(100% - 40px);text-align:center">
+    <h3 id="sizeTitle" style="font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin:0 0 8px">Select Size</h3>
+    <p id="sizeName" style="margin:0 0 22px;color:#666"></p>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="size-btn pick-size" data-pick="S 54">S 54</button>
+      <button type="button" class="size-btn pick-size" data-pick="M 56">M 56</button>
+      <button type="button" class="size-btn pick-size" data-pick="L 58">L 58</button>
+    </div>
+    <p style="margin:20px 0 0"><a href="#contact" id="sizeGuideLink" style="color:#111" data-i18n="sizeHow">How to measure your head</a></p>
+    <button type="button" id="sizeCancel" style="margin-top:18px;background:none;border:none;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;cursor:pointer" data-i18n="cancelBtn">Cancel</button>
+  </div>
+</div>
 <script>
 (function(){
   "use strict";
@@ -841,18 +854,5 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   links.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ links.classList.remove("open"); btn.textContent="☰"; btn.setAttribute("aria-expanded","false"); }); });
 })();
 </script>
-<div id="sizeModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;align-items:center;justify-content:center">
-  <div style="background:#fff;color:#111;padding:36px 32px;max-width:420px;width:calc(100% - 40px);text-align:center">
-    <h3 id="sizeTitle" style="font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin:0 0 8px">Select Size</h3>
-    <p id="sizeName" style="margin:0 0 22px;color:#666"></p>
-    <div style="display:flex;gap:8px">
-      <button type="button" class="size-btn pick-size" data-pick="S 54">S 54</button>
-      <button type="button" class="size-btn pick-size" data-pick="M 56">M 56</button>
-      <button type="button" class="size-btn pick-size" data-pick="L 58">L 58</button>
-    </div>
-    <p style="margin:20px 0 0"><a href="#contact" id="sizeGuideLink" style="color:#111" data-i18n="sizeHow">How to measure your head</a></p>
-    <button type="button" id="sizeCancel" style="margin-top:18px;background:none;border:none;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;cursor:pointer" data-i18n="cancelBtn">Cancel</button>
-  </div>
-</div>
 </body>
 </html>
