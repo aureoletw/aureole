@@ -661,7 +661,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
       card.innerHTML =
         '<div class="card-art" aria-hidden="true"></div>'
         + '<div class="card-meta"><div class="meta-row"><h3>'+p.name[lang]+'</h3>'
-        + '<span class="meta-price">'+NT(p.price)+'<small>'+T("priceNote")+'</small></span></div>'
+        + '<span class="meta-price">'+NT(p.price)+'</span></div>'
         + '<button class="add-btn" data-add="'+p.id+'">'+T("addBtn")+'</button></div>';
       grid.appendChild(card);
     });
