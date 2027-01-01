@@ -52,7 +52,7 @@ a{color:var(--ink)}
 .nav-brand{font-family:var(--serif);font-weight:600;font-size:1.35rem;letter-spacing:.02em;text-decoration:none;margin-right:26px;padding:8px 0}
 .nav-links{display:flex;gap:2px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 12px}
-.nav-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav-links a.nav-sub{padding-left:28px;font-size:.62rem;opacity:.75}.nav-links a:hover{text-decoration:underline;text-underline-offset:5px}
 .lang-toggle{display:flex;align-items:center;margin-left:auto;flex:none}
 .lang-toggle button{border:none;background:transparent;color:rgba(255,255,255,.6);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:14px 6px;min-height:44px}
 .lang-toggle button.active{color:#fff;text-decoration:underline;text-underline-offset:5px}
@@ -243,9 +243,9 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
   <div class="wrap nav-in">
     <a class="nav-brand" href="#top">AURÉOLE</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#shop" data-i18n="navCollection">Collection</a>
+      <a href="#shop" data-i18n="navCollection">New Arrivals</a>
+      <a href="#shop" class="nav-sub" data-i18n="navSeries1">Series 01 · Taiwan Culture</a>
       <a href="#story" data-i18n="navStory">Story</a>
-      <a href="#philosophy" data-i18n="navPhilosophy">Philosophy</a>
       <a href="#contact" data-i18n="navContact">Ordering</a>
     </nav>
     <div class="lang-toggle" role="group" aria-label="Language">
@@ -475,7 +475,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     en: {
       topbar:"Worldwide Delivery",
       mastTag:"Wearable Art & Headwear · Taipei, Taiwan",
-      backHome:"← Back to Home", navCollection:"Collection", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Ordering",
+      backHome:"← Back to Home", navCollection:"New Arrivals", navSeries1:"Series 01 · Taiwan Culture", navStory:"Story", navPhilosophy:"Philosophy", navContact:"Ordering",
       bag:"Bag", bagTitle:"Shopping Bag",
       heroTitle:"“Unexpected forms,<br>made wearable.”",
       heroText:"Everyday silhouettes, reshaped into wearable contemporary art. Auréole crafts headwear with restrained lines and structural tailoring, framing the unique aura everyone is born with.",
@@ -545,7 +545,7 @@ label.fl input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
     zh: {
       topbar:"全球配送",
       mastTag:"可穿戴藝術與帽飾 · 台北，台灣",
-      backHome:"← 返回首頁", navCollection:"商品系列", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"訂購流程",
+      backHome:"← 返回首頁", navCollection:"最新商品", navSeries1:"第一系列・台灣文化", navStory:"品牌故事", navPhilosophy:"品牌理念", navContact:"訂購流程",
       bag:"購物袋", bagTitle:"購物袋",
       heroTitle:"「意想不到的形，<br>化為可穿戴的藝術。」",
       heroText:"將日常輪廓重塑為可穿戴的當代藝術。Auréole 以克制的線條與結構剪裁打造帽款，襯托每個人與生俱來的獨特光暈。",
