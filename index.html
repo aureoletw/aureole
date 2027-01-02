@@ -73,9 +73,27 @@
     try{ history.replaceState(null, "", canonical); }catch(e){}
   }
   document.documentElement.setAttribute("data-initial-view", view);
+  /* Opening language, decided before first paint so the page never
+     flashes in the other language: a language the visitor picked by
+     hand (aureole_lang_manual_v1) always wins; otherwise the
+     browser's primary language decides — Traditional Chinese
+     (zh-TW / zh-Hant…) opens in Chinese, everything else in English.
+     The legacy aureole_lang_v1 key is only trusted when it says "zh":
+     the old default was English and was written on every visit, so a
+     stored "en" may just be that default rather than a hand-picked
+     choice, while a stored "zh" could only have come from tapping
+     中文. The auto-detected language is never stored — only a manual
+     tap on EN / 中文 is remembered. The main script below applies
+     this same rule to the page content. */
   try{
-    var savedLang = JSON.parse(window.localStorage.getItem("aureole_lang_v1") || "null");
-    if(savedLang === "zh" || savedLang === "en") document.documentElement.lang = savedLang === "zh" ? "zh-Hant" : "en";
+    var manualLang = JSON.parse(window.localStorage.getItem("aureole_lang_manual_v1") || "null");
+    var legacyLang = JSON.parse(window.localStorage.getItem("aureole_lang_v1") || "null");
+    var primaryLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "")
+      .toLowerCase().replace(/_/g, "-");
+    var openingLang = (manualLang === "zh" || manualLang === "en") ? manualLang
+      : legacyLang === "zh" ? "zh"
+      : /^zh-(tw|hant)(-|$)/.test(primaryLang) ? "zh" : "en";
+    document.documentElement.lang = openingLang === "zh" ? "zh-Hant" : "en";
   }catch(e){}
   window.scrollTo(0, 0);
 })();
@@ -304,6 +322,7 @@ section{padding:76px 0;scroll-margin-top:calc(var(--nav-h) + 16px)}
   html[lang="zh-Hant"] .story h2{font-size:min(2.1rem,7.6vw)}
 }
 .story-lead{font-size:1.02rem;line-height:2.05;margin:44px 0 0;max-width:34em}
+.story-lead-next{margin-top:22px}
 .story-body{color:#c9c9c9;line-height:2.05;font-size:.95rem;margin:22px 0 0;max-width:36em}
 .rouge-rule{width:44px;height:2px;background:var(--rouge);margin:44px 0 32px}
 .story-close{font-family:var(--serif);font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:500;line-height:1.7;margin:0;max-width:28em}
@@ -327,8 +346,7 @@ section{padding:76px 0;scroll-margin-top:calc(var(--nav-h) + 16px)}
   html[lang="zh-Hant"] .philo h2{font-size:min(2rem,8vw)}
 }
 .philo-cols{display:grid;gap:28px;margin-top:56px}
-@media(min-width:860px){.philo-cols{grid-template-columns:repeat(3,1fr);gap:48px}}
-.philo-cols p{margin:0;line-height:2;color:#c9c9c9;font-size:.95rem}
+.philo-cols p{margin:0;line-height:2;color:#c9c9c9;font-size:.95rem;max-width:38em}
 
 /* guide / contact */
 /* ordering guide — rows sit closer together: tighter line-height and
@@ -645,8 +663,8 @@ label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-c
       <div>
         <span class="kicker" data-i18n="storyKicker">Our Story</span>
         <h2 data-i18n-html="storyTitle"><span class="story-line">Things that were never hats,</span><span class="story-line">worn on your head.</span></h2>
-        <p class="story-lead" data-i18n="storyLead">A lantern hangs beneath the eaves, a xiaolongbao rests in its steamer, and there are so many everyday things besides. None of them was ever a hat.</p>
-        <p class="story-body" data-i18n="storyBody">Until they enter my world. I take the familiar, small, overlooked forms of everyday life, take them apart, reassemble them, and sew them into structures that can be worn. Wearable art, between the everyday and the extraordinary.</p>
+        <p class="story-lead" data-i18n-html="storyBody">The myriad forms of the world — when they enter my world, I take the familiar, the forgotten, the fixed forms of all kinds, take them apart, recompose them, and stitch them into <span style="white-space:nowrap">wearable structures.</span></p>
+        <p class="story-lead story-lead-next" data-i18n="storyBody2">Presenting the beauty of all things from a different angle, adding warmth and joy to life — wearable art, between the everyday and the extraordinary.</p>
         <div class="rouge-rule" aria-hidden="true"></div>
         <p class="story-close" data-i18n="storyClose">Worn on your head, it descends like an angel's halo — radiant, too beautiful for this world.</p>
         <p class="story-body" data-i18n="storyBelief">Auréole believes everything has its own beauty. We search for beauty in overlooked things, transform it into an unexpected form, and wear it back into everyday life, adding a little colour to an ordinary day — like a blessing you carry with you.</p>
@@ -661,9 +679,7 @@ label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-c
       <span class="kicker" data-i18n="philoKicker">Brand Philosophy</span>
       <h2 data-i18n-html="philoTitle"><span class="story-line">“Unexpected forms,</span><span class="story-line">made wearable.”</span></h2>
       <div class="philo-cols">
-        <p data-i18n="philo1">Auréole believes that beauty exists in everything.</p>
-        <p data-i18n="philo2">We look within the familiar to uncover overlooked beauty, transforming it into unexpected forms.</p>
-        <p data-i18n="philo3">Each piece is designed to be worn — celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.</p>
+        <p data-i18n="philo3">A tribute to every life that already carries its own halo — shining on its own, an irreplaceable work of art.</p>
       </div>
       <a class="back-link" href="#top"><span aria-hidden="true">←</span><span data-i18n="backHome">Back to Home</span></a>
     </div>
@@ -816,7 +832,8 @@ label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-c
       try{ window[area].removeItem(key); }catch(e){}
     }
   };
-  var CART_KEY = "aureole_cart_v1", LANG_KEY = "aureole_lang_v1", VIEW_KEY = "aureole_view_v1";
+  var CART_KEY = "aureole_cart_v1", LANG_KEY = "aureole_lang_v1",
+      LANG_MANUAL_KEY = "aureole_lang_manual_v1", VIEW_KEY = "aureole_view_v1";
 
   var I18N = {
     en: {
@@ -834,15 +851,13 @@ label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-c
       furNote:"Select styles feature a natural mink fur pom-pom with faux-mink trim at the base. Due to regional regulations, styles containing natural fur cannot be shipped to Switzerland, Israel, or California, USA. Customers in these regions are welcome to contact us for a faux-fur alternative.",
       storyKicker:"Our Story",
       storyTitle:"<span class=\"story-line\">Things that were never hats,</span><span class=\"story-line\">worn on your head.</span>",
-      storyLead:"A lantern hangs beneath the eaves, a xiaolongbao rests in its steamer, and there are so many everyday things besides. None of them was ever a hat.",
-      storyBody:"Until they enter my world. I take the familiar, small, overlooked forms of everyday life, take them apart, reassemble them, and sew them into structures that can be worn. Wearable art, between the everyday and the extraordinary.",
+      storyBody:"The myriad forms of the world — when they enter my world, I take the familiar, the forgotten, the fixed forms of all kinds, take them apart, recompose them, and stitch them into <span style='white-space:nowrap'>wearable structures.</span>",
+      storyBody2:"Presenting the beauty of all things from a different angle, adding warmth and joy to life — wearable art, between the everyday and the extraordinary.",
       storyClose:"Worn on your head, it descends like an angel's halo — radiant, too beautiful for this world.",
       storyBelief:"Auréole believes everything has its own beauty. We search for beauty in overlooked things, transform it into an unexpected form, and wear it back into everyday life, adding a little colour to an ordinary day — like a blessing you carry with you.",
       storySign:"— Andie", backHome:"Back to Home",
       philoKicker:"Brand Philosophy", philoTitle:"<span class=\"story-line\">“Unexpected forms,</span><span class=\"story-line\">made wearable.”</span>",
-      philo1:"Auréole believes that beauty exists in everything.",
-      philo2:"We look within the familiar to uncover overlooked beauty, transforming it into unexpected forms.",
-      philo3:"Each piece is designed to be worn — celebrating every living being as an irreplaceable work of art, already radiating with its own aura and shining from within.",
+      philo3:"A tribute to every life that already carries its own halo — shining on its own, an irreplaceable work of art.",
       guideTitle:"Ordering",
       sizeWord:"Size", sizeMeasureLink:"How to Measure",
       measureTitle:"01 — Measure Your Head",
@@ -933,15 +948,13 @@ label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-c
       furNote:"部分款式毛球為天然水貂毛，底部毛邊為仿水貂毛。基於各地法規限制，含天然毛皮之款式恕不配送至瑞士、以色列及美國加州；該地區顧客歡迎私訊洽詢仿毛替代版本。",
       storyKicker:"品牌故事",
       storyTitle:"<span class=\"story-line\">本來不是帽子的東西，</span><span class=\"story-line\">戴上頭。</span>",
-      storyLead:"燈籠掛在屋簷下，小籠包在蒸籠裡，還有許多日常的東西。它們本來都不是帽子。",
-      storyBody:"直到它們進入我的世界。我把日常裡習以為常的、細小的、被忽略的形體，拆開、重組，縫成可以佩戴的結構。介於日常與非日常之間的可穿戴藝術。",
+      storyBody:"世界的萬千形態，當它們進入我的世界，把習以為常的、被遺忘的，被定型的，各種形體，拆開、重組，<span style='white-space:nowrap'>縫製成可佩戴結構。</span>",
+      storyBody2:"將萬物的美用不同角度而呈現，為生活增添一些溫度及樂趣，介於日常與非日常之間的可穿戴藝術。",
       storyClose:"戴上頭，如天使光環降臨——光芒四射，美得不屬於人間。",
       storyBelief:"Auréole 相信，萬物皆有其美。我們從被忽略的事物裡尋找美，將它轉化為意想不到的形，戴上頭走回日常，為平凡的一天多加一點色彩，也如同一道隨身的祝福。",
       storySign:"— Andie", backHome:"返回首頁",
       philoKicker:"品牌理念", philoTitle:"<span class=\"story-line\">「意想不到的形，</span><span class=\"story-line\">化為可穿戴的藝術。」</span>",
-      philo1:"Auréole 相信，萬物皆有其美。",
-      philo2:"我們從習以為常的事物中尋找被忽略的美，將它轉化為意想不到的形。",
-      philo3:"每一件作品都為配戴而設計——致敬每一個早已擁有光環、獨自發光，且無可取代的藝術品般的生命。",
+      philo3:"致敬每一個早已擁有光環、獨自發光，且無可取代的藝術品般的生命。",
       guideTitle:"訂購流程",
       sizeWord:"尺寸", sizeMeasureLink:"如何量頭圍",
       measureTitle:"01 — 量頭圍",
@@ -1018,8 +1031,20 @@ label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-c
       decLabel:"減少數量", incLabel:"增加數量", closeWord:"關閉", checkoutWord:"結帳"
     }
   };
-  var savedLang = store.get("localStorage", LANG_KEY);
-  var lang = (savedLang === "zh" || savedLang === "en") ? savedLang : "en";
+  /* Opening language — same rule the head script used before first
+     paint: a hand-picked language wins; otherwise the browser's
+     primary language decides (Traditional Chinese zh-TW / zh-Hant…
+     opens in Chinese, everything else in English). A legacy stored
+     "zh" is kept (it could only come from tapping 中文, since the
+     old English default was stored on every visit), while a legacy
+     stored "en" is not treated as a choice. */
+  var manualLang = store.get("localStorage", LANG_MANUAL_KEY);
+  var legacyLang = store.get("localStorage", LANG_KEY);
+  var primaryLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "")
+    .toLowerCase().replace(/_/g, "-");
+  var lang = (manualLang === "zh" || manualLang === "en") ? manualLang
+    : legacyLang === "zh" ? "zh"
+    : /^zh-(tw|hant)(-|$)/.test(primaryLang) ? "zh" : "en";
   function T(key){ return I18N[lang][key] || key; }
 
   var PRODUCTS = [
@@ -1389,11 +1414,17 @@ label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-c
   });
   document.getElementById("doneClose").addEventListener("click", function(){ closeCheckout(); if(location.hash==="#shop") document.getElementById("shop").scrollIntoView({behavior:"smooth"}); else location.hash = "#shop"; });
 
-  /* language switching — in-memory only for this session */
+  /* Language switching. Only a manual tap on EN / 中文 is remembered
+     (remember = true), so it survives refreshes and later visits and
+     is never overridden by browser-language detection; the opening
+     applyLang(lang) call below stores nothing. */
   var langEn = document.getElementById("langEn"), langZh = document.getElementById("langZh");
-  function applyLang(next){
+  function applyLang(next, remember){
     lang = next;
-    store.set("localStorage", LANG_KEY, lang);
+    if(remember){
+      store.set("localStorage", LANG_MANUAL_KEY, lang);
+      store.set("localStorage", LANG_KEY, lang);
+    }
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
     langEn.classList.toggle("active", lang === "en");
     langZh.classList.toggle("active", lang === "zh");
@@ -1423,8 +1454,8 @@ label.fl input:focus,label.fl select:focus{outline:1px solid var(--ink);border-c
     if(sizeModal.classList.contains("open")) renderSizePicker();
     if(modal.classList.contains("open")) showStep(currentStep);
   }
-  langEn.addEventListener("click", function(){ applyLang("en"); });
-  langZh.addEventListener("click", function(){ applyLang("zh"); });
+  langEn.addEventListener("click", function(){ applyLang("en", true); });
+  langZh.addEventListener("click", function(){ applyLang("zh", true); });
 
   applyLang(lang);
 
